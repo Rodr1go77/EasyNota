@@ -1,0 +1,111 @@
+﻿@page
+@model EasyNota_DES.Pages.PagamentosModel
+@{
+	// Define o título da página exibido no separador/cabeçalho do navegador.
+	ViewData["Title"] = "Pagamentos";
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.CpfSessao))
+{
+	<div class="d-flex justify-content-between align-items-center mb-3 px-3 py-2 rounded border">
+		<span class="text-muted">
+			Sessão ativa — CPF: <strong>@Model.CpfSessao</strong>
+		</span>
+		<a asp-page="/Login" class="btn btn-sm btn-outline-secondary">
+			Trocar CPF / Sair
+		</a>
+	</div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.MensagemStatus))
+{
+	<div class="alert alert-info" role="alert">
+		@Model.MensagemStatus.Trim()
+	</div>
+}
+@* FORM PARA SELECIONAR CONSULTAS E REGISTRAR PAGAMENTOS RECEBIDOS *@
+<h2>Registro de Pagamentos de Consultas</h2>
+
+@* [INCLUSAO] Formulário para selecionar uma ou mais consultas e registar o pagamento *@
+<form method="post" class="mb-4">
+	<div class="mb-3">
+		<label class="form-label">Consultas Disponíveis para Pagamento</label>
+
+		@if (Model.ConsultasDisponiveis.Count == 0)
+		{
+			<p class="text-muted">Nenhuma consulta pendente de pagamento no momento.</p>
+		}
+		else
+		{
+			<div class="list-group">
+				@foreach (var consulta in Model.ConsultasDisponiveis)
+				{
+					var checkId = $"chk_{consulta.Id}";
+					<div class="list-group-item d-flex justify-content-between align-items-center">
+						<div class="form-check mb-0">
+							<input type="checkbox"
+								   id="@checkId"
+								   name="ConsultaIdsSelecionadas"
+								   value="@consulta.Id"
+								   class="form-check-input me-2" />
+							<label class="form-check-label" for="@checkId">
+								<strong>@(consulta.Paciente?.Nome ?? consulta.PacienteId)</strong>
+								<span class="text-muted ms-2">
+									(@(consulta.DataConsulta?.ToString("dd/MM/yyyy") ?? "Sem data") — ID: @consulta.Id)
+								</span>
+							</label>
+						</div>
+						<span class="fw-semibold">@consulta.Valor.ToString("C")</span>
+					</div>
+				}
+			</div>
+		}
+	</div>
+	<div class="row g-3">
+		<div class="col-md-4">
+			<label asp-for="DataRecebimento" class="form-label">Data de Recebimento</label>
+			<input asp-for="DataRecebimento" type="date" class="form-control" />
+		</div>
+	</div>
+
+	<div class="mt-3">
+		<button type="submit" class="btn btn-primary">Registrar Pagamento</button>
+	</div>
+</form>
+
+<h3>Pagamentos Registados</h3>
+
+@* [INCLUSAO] Tabela com os pagamentos carregados pelo OnGetAsync *@
+@if (Model.Pagamentos.Count == 0)
+{
+	<p>Nenhum pagamento registado até ao momento.</p>
+}
+else
+{
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>ID do Pagamento</th>
+				<th>Data de Recebimento</th>
+				<th>Consultas Vinculadas</th>
+				<th>Valor Total</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var pagamento in Model.Pagamentos)
+			{
+				// Agrupa os nomes/IDs das consultas vinculadas ao pagamento para facilitar a conferência.
+				var descricoesConsultas = pagamento.Consultas.Count > 0
+					? string.Join(", ", pagamento.Consultas.Select(c => c.Paciente?.Nome ?? c.Id))
+					: "-";
+
+				<tr>
+					<td>@pagamento.Id</td>
+					<td>@(pagamento.DataRecebimento?.ToString("dd/MM/yyyy") ?? "-")</td>
+					<td>@descricoesConsultas</td>
+					<td>@pagamento.ValorTotal.ToString("C")</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+}

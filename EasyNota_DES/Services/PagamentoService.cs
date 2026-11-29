@@ -58,7 +58,7 @@ namespace EasyNota_DES.Services
                 Consultas = consultas
             };
 
-           foreach (var consulta in consultas)
+            foreach (var consulta in consultas)
             {
                 consulta.Status = "Paga";
             }
@@ -70,6 +70,19 @@ namespace EasyNota_DES.Services
 
         }
 
+        public async Task<List<Pagamento>> ObterTodosPagamentosAsync()
+        {
+            // Include carrega a coleção de Consultas relacionadas a cada Pagamento;
+            // ThenInclude carrega o Paciente de cada Consulta para exibição na tela;
+            // OrderByDescending ordena pela DataRecebimento mais recente primeiro;
+            // ToListAsync executa a consulta de forma assíncrona sem bloquear a thread
+
+            return await _context.Pagamentos
+                .Include(p => p.Consultas)
+                    .ThenInclude(c => c.Paciente)
+                .OrderByDescending(p => p.DataRecebimento)
+                .ToListAsync();
+        }
 
     }
 }

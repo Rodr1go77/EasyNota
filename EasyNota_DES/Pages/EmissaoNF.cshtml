@@ -1,0 +1,205 @@
+﻿@page
+@model EasyNota_DES.Pages.EmissaoNFModel
+@{
+
+	ViewData["Title"] = "Emissão de Nota Fiscal";
+
+}
+
+<link rel="stylesheet" href="~/css/easynota-theme.css" asp-append-version="true" />
+
+<style>
+	.en-page-header {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin-bottom: 20px;
+	}
+
+	.en-logo {
+		height: 44px;
+		width: auto;
+	}
+
+	.en-subtitle {
+		color: var(--en-text-muted);
+		margin: 0;
+		font-size: 0.95rem;
+	}
+
+	.en-card {
+		background-color: var(--en-surface);
+		border: 1px solid var(--en-border);
+		border-radius: 10px;
+		padding: 20px;
+		margin-bottom: 24px;
+		box-shadow: 0 2px 6px rgba(15, 41, 66, 0.04);
+	}
+
+	.en-btn-primary {
+		background-color: var(--en-primary);
+		border-color: var(--en-primary);
+		color: #FFFFFF;
+	}
+
+		.en-btn-primary:hover,
+		.en-btn-primary:focus {
+			background-color: var(--en-primary-dark);
+			border-color: var(--en-primary-dark);
+			color: #FFFFFF;
+		}
+
+	.en-badge {
+		display: inline-block;
+		padding: 4px 10px;
+		border-radius: 999px;
+		font-size: 0.82rem;
+		font-weight: 600;
+	}
+
+	.en-badge-emitida {
+		background-color: rgba(85, 201, 154, 0.22);
+		color: var(--en-accent-dark);
+	}
+
+	.en-badge-pendente {
+		background-color: var(--en-warning-bg);
+		color: var(--en-warning-text);
+	}
+
+	.en-badge-erro {
+		background-color: var(--en-danger-bg);
+		color: var(--en-danger-text);
+	}
+
+	.en-caminho-pdf {
+		font-size: 0.85rem;
+		color: var(--en-text-muted);
+		word-break: break-all;
+	}
+
+</style>
+
+
+<div class="en-page-header">
+	<img src="~/assets/logoEasyNota.svg" alt="Logo EasyNota" width="200" height="200" />
+	<div>
+		<h3 class="mb-0">Emissão e Organização de NFS-e</h3>
+		<p class="en-subtitle">Captura da nota emitida, geração do PDF e arquivamento automático</p>
+	</div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.CpfSessao))
+{
+	<div class="d-flex justify-content-between align-items-center mb-3 px-3 py-2 rounded"
+		 style="background-color: var(--en-surface); border: 1px solid var(--en-border);">
+		<span class="en-subtitle">
+			Sessão ativa — CPF: <strong>@Model.CpfSessao</strong>
+		</span>
+		<form method="post" asp-page-handler="Sair" class="m-0">
+			<button type="submit" class="btn btn-sm btn-outline-secondary">
+				Trocar CPF / Sair
+			</button>
+		</form>
+	</div>
+}
+
+
+
+
+@* Feedback após o POST (TempData) *@
+
+@if (!string.IsNullOrWhiteSpace(Model.MensagemStatus))
+{
+	// Estilizacao condicional.
+	var statusTexto = Model.MensagemStatus;
+	var ehErro = statusTexto.Contains("erro", StringComparison.OrdinalIgnoreCase)
+				 || statusTexto.Contains("não encontrad", StringComparison.OrdinalIgnoreCase)
+				 || statusTexto.Contains("obrigatór", StringComparison.OrdinalIgnoreCase)
+				 || statusTexto.Contains("falh", StringComparison.OrdinalIgnoreCase);
+
+	var estiloAlerta = ehErro
+		? "background-color: var(--en-danger-bg); color: var(--en-danger-text); border: 1px solid rgba(153, 27, 27, 0.2);"
+		: "background-color: rgba(85, 201, 154, 0.16); color: var(--en-text); border: 1px solid var(--en-accent);";
+
+	<div class="p-3 rounded mb-4" role="alert" style="@estiloAlerta">
+		<strong>@(ehErro ? "Atenção:" : "Concluído:")</strong> @statusTexto
+	</div>
+}
+
+<section class="en-card" aria-label="Formulário de conclusão de emissão">
+	<h3 class="h5 mb-3">Concluir Emissão e Organizar PDF</h3>
+
+	<form method="post" asp-page-handler="ConcluirEmissao">
+		<div class="row g-3">
+			<div class="col-md-4">
+				<label for="pagamentoId" class="form-label">ID do Pagamento</label>
+				<input type="text" id="pagamentoId" name="pagamentoId" class="form-control" required />
+			</div>
+
+			<div class="col-md-4">
+				<label for="dataEmissao" class="form-label">Data de Emissão (opcional)</label>
+				<input type="date" id="dataEmissao" name="dataEmissao" class="form-control" />
+			</div>
+		</div>
+
+		<div class="mt-3">
+			<button type="submit" class="btn en-btn-primary">
+				Concluir Emissão e Organizar PDF
+			</button>
+		</div>
+	</form>
+
+</section>
+
+<section class="en-card" aria-label="Notas fiscais registadas">
+	<h3 class="h5 mb-3">Notas Fiscais Registadas</h3>
+
+	@if (Model.NotasFiscais.Count == 0)
+	{
+		<p class="en-subtitle">Nenhuma nota fiscal registada até ao momento.</p>
+	}
+	else
+	{
+		<div class="table-responsive">
+			<table class="table table-hover align-middle mb-0">
+				<thead>
+					<tr>
+						<th>Número</th>
+						<th>Data de Emissão</th>
+						<th>Status</th>
+						<th>Caminho do PDF</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var nf in Model.NotasFiscais)
+					{
+						// Seleciona a classe visual conforme o estado da emissão da nota fiscal.
+						var statusNormalizado = (nf.StatusEmissao ?? string.Empty).Trim().ToLowerInvariant();
+						var badgeClasse = statusNormalizado.Contains("emit") || statusNormalizado.Contains("conclu")
+							? "en-badge-emitida"
+							: statusNormalizado.Contains("erro") || statusNormalizado.Contains("falh")
+								? "en-badge-erro"
+								: "en-badge-pendente";
+
+						// Garante exibição amigável caso o número da nota ainda não tenha sido capturado.
+						var numeroExibido = string.IsNullOrWhiteSpace(nf.NumeroNota) ? "Sem número" : nf.NumeroNota;
+
+						<tr>
+							<td><strong>@numeroExibido</strong></td>
+							<td>@(nf.DataEmissao?.ToString("dd/MM/yyyy") ?? "-")</td>
+							<td>
+								<span class="en-badge @badgeClasse">
+									@(string.IsNullOrWhiteSpace(nf.StatusEmissao) ? "Pendente" : nf.StatusEmissao)
+								</span>
+							</td>
+							<td class="en-caminho-pdf">
+								@(string.IsNullOrWhiteSpace(nf.CaminhoArquivoPDF) ? "-" : nf.CaminhoArquivoPDF)
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+</section>

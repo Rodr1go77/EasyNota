@@ -1,0 +1,107 @@
+﻿@page
+@model EasyNota_DES.Pages.LoginModel
+@{
+
+	ViewData["Title"] = "EasyNota";
+
+}
+<link rel="stylesheet" href="~/css/easynota-theme.css" asp-append-version="true" />
+
+<style>
+    .en-login-wrapper {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+    }
+
+    /* Cartão principal  */
+    .en-login-card {
+        width: 100%;
+        max-width: 420px;
+        background-color: var(--en-surface);
+        border: 1px solid var(--en-border);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 4px 14px rgba(15, 41, 66, 0.06);
+
+    }
+
+    /* Cabeçalho interno  */
+    .en-login-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap-reverse;
+        align-content: space-around;
+        justify-content: center;
+    }
+
+    .en-login-logo {
+        height: 120px;
+        width: auto;
+    }
+
+    .en-login-subtitle {
+        color: var(--en-text-muted);
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    /* Botão principal  */
+    .en-btn-login {
+        width: 100%;
+        background-color: var(--en-primary);
+        border-color: var(--en-primary);
+        color: #FFFFFF;
+        font-weight: 600;
+        padding: 10px 16px;
+    }
+
+        .en-btn-login:hover,
+        .en-btn-login:focus {
+            background-color: var(--en-primary-dark);
+            border-color: var(--en-primary-dark);
+            color: #FFFFFF;
+        }
+</style>
+
+
+<div class="en-login-wrapper">
+    <section class="en-login-card" aria-label="Acesso ao EasyNota">
+        <div class="en-login-header">
+            <img src="~/assets/logoEasyNota.svg" alt="Logotipo EasyNota" class="en-login-logo" />
+            <div>
+                @* <h1 class="h4 mb-0">EasyNota</h1> *@
+                @* <p class="en-login-subtitle">Utilize as credenciais do portal NFSe</p> *@
+            </div>
+        </div>
+
+        @* Exibe mensagem de erro de validação de negócio (ex.: CPF inválido) *@
+        @if (!string.IsNullOrWhiteSpace(Model.MensagemErro))
+        {
+            <div class="alert alert-danger" role="alert">
+                @Model.MensagemErro
+            </div>
+        }
+
+        @* Formulário POST associado às propriedades Cpf e Senha do LoginModel *@
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Cpf" class="form-label"></label>
+                <input asp-for="Cpf" class="form-control" placeholder="000.000.000-00" autocomplete="username" autofocus />
+                <span asp-validation-for="Cpf" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Senha" class="form-label"></label>
+                <input asp-for="Senha" type="password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Senha" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn en-btn-login">Entrar</button>
+        </form>
+    </section>
+</div>

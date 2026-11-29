@@ -1,0 +1,93 @@
+﻿@page
+@model EasyNota_DES.Pages.PacientesModel
+@{
+
+	ViewData["Title"] = "Cadastro de Pacientes";
+
+
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.MensagemStatus))
+{
+    <div class="alert alert-info" role="alert">
+        @Model.MensagemStatus.Trim()
+    </div>
+}
+
+<h2>Cadastro e Consulta de Pacientes</h2>
+
+@* Form de Cadastro de Paciente *@
+<form method="post" class="mb-4">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="NovoPaciente.Nome" class="form-label">Nome do Paciente</label>
+            <input asp-for="NovoPaciente.Nome" class="form-control" required />
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="NovoPaciente.Cpf" class="form-label">CPF</label>
+            <input asp-for="NovoPaciente.Cpf" class="form-control" required />
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="NovoPaciente.Telefone" class="form-label">Telefone</label>
+            <input asp-for="NovoPaciente.Telefone" class="form-control" />
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="NovoPaciente.Email" class="form-label">E-mail</label>
+            <input asp-for="NovoPaciente.Email" type="email" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="NovoPaciente.Cep" class="form-label">CEP</label>
+            <input asp-for="NovoPaciente.Cep" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="NovoPaciente.NumeroLogradouro" class="form-label">Número</label>
+            <input asp-for="NovoPaciente.NumeroLogradouro" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="NovoPaciente.Complemento" class="form-label">Complemento</label>
+            <input asp-for="NovoPaciente.Complemento" class="form-control" />
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Cadastrar Paciente</button>
+    </div>
+</form>
+
+
+<h3>Pacientes Cadastrados</h3>
+
+@if (Model.Pacientes is null || Model.Pacientes.Count == 0)
+{
+    <p>Nenhum paciente cadastrado até o momento.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var paciente in Model.Pacientes)
+            {
+                <tr>
+                    <td>@paciente.Nome</td>
+                    <td>@paciente.Cpf</td>
+                    <td>@(string.IsNullOrWhiteSpace(paciente.Telefone) ? "-" : paciente.Telefone)</td>
+                    <td>@(string.IsNullOrWhiteSpace(paciente.Email) ? "-" : paciente.Email)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

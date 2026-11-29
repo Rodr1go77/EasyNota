@@ -18,6 +18,7 @@ namespace EasyNota_DES.Services
             return await _context.NotasFiscais
                 .Include(nf => nf.Pagamento)
                     .ThenInclude(p => p!.Consultas)
+                        .ThenInclude(c => c.Paciente)
                 .OrderByDescending(nf => nf.DataEmissao)
                 .ToListAsync();
         }
@@ -36,17 +37,24 @@ namespace EasyNota_DES.Services
                 return (false, "O número da nota fiscal é obrigatório.", null);
             }
 
+            //var pagamento = await _context.Pagamentos
+            //    .Include(p => p.Consultas)
+            //    .Include(p => p.NotaFiscal)
+            //    .FirstOrDefaultAsync(p => p.Id == pagamentoId);
+
             var pagamento = await _context.Pagamentos
                 .Include(p => p.Consultas)
+                    .ThenInclude(c => c.Paciente)
                 .Include(p => p.NotaFiscal)
                 .FirstOrDefaultAsync(p => p.Id == pagamentoId);
+
 
             if (pagamento is null)
             {
                 return (false, "Pagamento não encontrado", null);
             }
 
-            if(pagamento.NotaFiscal is not null)
+            if (pagamento.NotaFiscal is not null)
             {
                 return (false, "Este pagamento já possui uma nota fiscal associada.", null);
             }

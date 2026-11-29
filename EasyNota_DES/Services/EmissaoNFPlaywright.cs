@@ -80,16 +80,81 @@ namespace EasyNota_DES.Services
                 throw new InvalidOperationException("O navegador não foi iniciado.");
             }
 
-            var elemento = _page.Locator(seletor);
-            await elemento.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible });
+            if (!string.IsNullOrWhiteSpace(seletor))
+            {
 
-            var valorInput = await elemento.InputValueAsync();
-            var texto = !string.IsNullOrWhiteSpace(valorInput) ? valorInput : await elemento.InnerTextAsync();
+                var locator = _page.Locator(seletor).First;
 
-            return texto.Trim();
+                try
+                {
+                    await locator.WaitForAsync(new LocatorWaitForOptions
+                    {
+                        State = WaitForSelectorState.Visible,
+                        Timeout = 3000
+                    });
+
+                    var valor = await locator.InputValueAsync();
+
+                    if (string.IsNullOrWhiteSpace(valor))
+                    {
+                        valor = await locator.InnerTextAsync();
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(valor))
+                    {
+                        return valor.Trim();
+                    }
+
+                }
+                catch
+                {
+                    //#TODO construir fallback estrutural caso nao ache o seletor em 3seg
+                }
+            }
+
+            var numeroFallback = await _page.EvaluateAsync<string?>(
+                @"() => {
+                const labels = Array.from(document.querySelectorAll('label, span, strong, dt, div'));
+                const rotuloNumero = labels.find(el => {
+                    const texto = (el.textContent || '').trim();
+                    return texto === 'Número' || texto === 'Número:' || texto.startsWith('Número');
+                });
+
+                if (!rotuloNumero) return null;
+
+                // Procura o contêiner mais próximo (ex.: form-group, row, card, col) para ler o valor associado.
+                const container = rotuloNumero.closest('.form-group, .row, .mb-3, .col-md-3, .col-md-4, .col-sm-6, div, tr') || rotuloNumero.parentElement;
+                if (!container) return null;
+
+                const input = container.querySelector('input, select, textarea');
+                if (input && input.value && input.value.trim()) {
+                    return input.value.trim();
+                }
+
+                // Caso seja um texto estático ao lado/abaixo do rótulo, ignora o próprio texto do rótulo.
+                const candidatosTexto = Array.from(container.querySelectorAll('span, p, div, dd, strong'))
+                    .filter(el => el !== rotuloNumero && !el.contains(rotuloNumero));
+
+                for (const cand of candidatosTexto) {
+                    const txt = (cand.innerText || cand.textContent || '').trim();
+                    if (txt && txt.toLowerCase() !== 'número' && txt.toLowerCase() !== 'número:') {
+                        return txt;
+                    }
+                }
+
+                return null;
+                }");
+
+            if (!string.IsNullOrWhiteSpace(numeroFallback))
+            {
+                return numeroFallback.Trim();
+                    
+            }
+
+            throw new InvalidOperationException("Não foi possivel capturar o número da nota.");
 
         }
-
+         
         //Liberando contexto, navegador e instancia depois de usar
         public async ValueTask DisposeAsync()
         {
@@ -188,7 +253,14 @@ namespace EasyNota_DES.Services
 
 
                 var respostaCdp = await cdpSession.SendAsync("Page.printToPDF", parametrosPdf);
-                var pdfBase64 = respostaCdp.Value.GetProperty("data").GetString();
+
+                if (respostaCdp is not { } elementoCdp)
+                {
+                    throw new InvalidOperationException("Não foi possivel obter a resposta do CDP ao gerar o PDF");
+                        
+                }
+
+                var pdfBase64 = elementoCdp.GetProperty("data").GetString();
 
                 if (string.IsNullOrWhiteSpace(pdfBase64))
                 {
@@ -251,21 +323,20 @@ namespace EasyNota_DES.Services
 
 
         //Método que registra e faz a organização final do pdf
-
         public async Task<(bool Sucesso, string Mensagem, string? CaminhoFinalPdf, EasyNota_DES.Models.NotaFiscal? NotaFiscal)> RegistrarOrganizarNFAsync(string pagamentoId, DateOnly? dataEmissao, string seletorNumNota, string caminhoTempPdf, NotaFiscalService notaFiscalService, OrganizadorNFsService organizadorNFsService, bool moverArquivoTemp = false, params string[] seletoresAbas)
         {
 
-        if (_page is null)
+            if (_page is null)
             {
                 throw new InvalidOperationException("O navegador não foi iniciado.");
             }
 
-        if (notaFiscalService is null)
+            if (notaFiscalService is null)
             {
                 throw new ArgumentNullException(nameof(notaFiscalService));
             }
 
-        if (organizadorNFsService is null)
+            if (organizadorNFsService is null)
             {
                 throw new ArgumentNullException(nameof(organizadorNFsService));
             }
@@ -273,29 +344,58 @@ namespace EasyNota_DES.Services
             var numeroNota = await CapturarNumeroNotaAsync(seletorNumNota);
 
             var resultadoEmissao = await notaFiscalService.EmitirNFAsync(pagamentoId, numeroNota, dataEmissao);
-            
-            if(!resultadoEmissao.Sucesso || resultadoEmissao.NotaFiscal is null)
+
+            if (!resultadoEmissao.Sucesso || resultadoEmissao.NotaFiscal is not { } notaFiscalEmitida)
             {
                 return (false, resultadoEmissao.Mensagem, null, null);
             }
 
             var caminhoGerado = await GerarPdfNotaAsync(caminhoTempPdf, seletoresAbas);
 
-            var resultadoOrganizacao = await organizadorNFsService.OrganizarNFsAsync(resultadoEmissao.NotaFiscal.Id, caminhoGerado, moverArquivoTemp);
+            var resultadoOrganizacao = await organizadorNFsService.OrganizarNFsAsync(notaFiscalEmitida.Id, caminhoGerado, moverArquivoTemp);
 
 
             return (
                 resultadoOrganizacao.Sucesso,
                 resultadoOrganizacao.Mensagem,
                 resultadoOrganizacao.CaminhoFinal,
-                resultadoEmissao.NotaFiscal);
+                notaFiscalEmitida);
 
         }
+
+        //Método para fazer login somente com as credenciais da sessao ativa do usuario
+        public async Task GarantirLoginSessaoAsync(string urlLogin, string cpf, string senha)
+        {
+            if (string.IsNullOrWhiteSpace(urlLogin))
+            {
+                throw new ArgumentNullException("A url de login é obrigatória");
+            }
+
+            if (string.IsNullOrWhiteSpace(cpf) || string.IsNullOrWhiteSpace(senha))
+            {
+                throw new ArgumentNullException("As credenciais cpf e senha são obrigatórias");
+            }
+
+            await IniciarNavegadorAsync();
+
+            var urlAtual = _page!.Url;
+            if (string.IsNullOrWhiteSpace(urlAtual) ||
+                    urlAtual.Equals("about:blank", StringComparison.OrdinalIgnoreCase) ||
+                    urlAtual.Contains("login", StringComparison.OrdinalIgnoreCase))
+            {
+
+                await FazerLoginAsync(urlLogin, cpf, senha);
+            }
+
+        }
+
 
 
     }
 
 }
+
+
 
 
 

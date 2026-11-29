@@ -1,0 +1,21 @@
+﻿:root {
+    --en-primary: #026AA7; /* Cor principal: azul petróleo/oceano da marca */
+    --en-primary-dark: #035388; /* Hover e destaques em azul mais fechado */
+    --en-primary-soft: rgba(2, 106, 167, 0.08);
+    --en-accent: #55C99A; /* Cor secundária: verde menta do check da marca */
+    --en-accent-dark: #2E9E72; /* Contraste em verde esmeralda para textos/ícones */
+    --en-bg: #F7FAFC; /* Fundo geral suave para reduzir fadiga visual */
+    --en-surface: #FFFFFF; /* Fundo de cards, formulários e tabelas */
+    --en-border: #DCE6EE; /* Bordas discretas para separar seções */
+    --en-text: #0F2942; /* Texto principal de alto contraste */
+    --en-text-muted: #52687A; /* Rótulos secundários e informações auxiliares */
+    --en-warning-bg: #FEF3C7;
+    --en-warning-text: #92400E;
+    --en-danger-bg: #FEE2E2;
+    --en-danger-text: #991B1B;
+}
+
+body {
+    background-color: var(--en-bg);
+    color: var(--en-text);
+}
