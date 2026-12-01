@@ -1,0 +1,835 @@
+﻿<html lang="pt-BR">
+<head>
+    <meta name="viewport" content="width=device-width">
+    <title>NFS-e | Portal Contribuinte</title>
+    <!--link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i" rel="stylesheet"-->
+    <link href="/EmissorNacional/Content/Base?v=pFIejuQkAjItMBe9kttgsOupDt-4ovzYElQSv4EZf-c1" rel="stylesheet">
+
+
+    <link href="/EmissorNacional/Content/Passos?v=35896REhFybRTLmPlxxg1-i_4N4fa8pmYXx2BBtnxqg1" rel="stylesheet">
+
+
+    <script type="text/javascript">
+        window.UrlBase = "https://www.nfse.gov.br/emissornacional/";
+        window.UrlRest = "https://restnfseprod.srv.cd.serpro";
+        window.sessionStorage.setItem("accessToken", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRobWV0aG9kIjoiU0VOSEEiLCJ1bmlxdWVfbmFtZSI6IiIsImluc2NyaWNhbyI6IjAwNDY3NzAyOTE4IiwidGlwb19pbnNjcmljYW8iOiJDUEYiLCJub21lIjoiIiwicm9sZSI6IkNPTlRSSUJVSU5URSIsIm5iZiI6MTc5NjA3Njg3NSwiZXhwIjoxNzk2MTY2ODc1LCJpYXQiOjE3OTYwNzY4NzUsImlzcyI6Imh0dHA6Ly93d3cuc2VycHJvLmdvdi5iciJ9.-efDpwKWVIG1CS4oYZftcIRqM7fLEi6Ip3pe-pxtGaw");
+        window.sessionTimeout = 1200;
+        window.sessionTimeoutAtivo = null;
+    </script>
+    <script src="/EmissorNacional/Scripts/Base?v=XuZeTG-Ea0QBTOkvxaTAV3wo-T1VP4wO9eoDGL4uH2U1"></script>
+    <style type="text/css">
+        .dropdown-submenu:hover > .dropdown-menu {
+            display: none
+        }
+    </style>
+
+
+    <script src="/EmissorNacional/Scripts/AssinaturaNFSe?v=xOpIlRwexSLfMIOBqQYOayMQMo2xBPpBqwHtqT2apio1"></script>
+
+
+</head>
+<body>
+    <nav class="navbar navbarMini navbar-default navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <div class="navbar-brand">
+                    <a href="/EmissorNacional/"><img src="/EmissorNacional/img/logo-nfse-assinatura-horizontal.svg" alt="Logo NFS-e"></a>
+                </div>
+            </div>
+            <ul class="nav navbar-nav navbar-right">
+                <li>
+                    Logado como: <span class="inscricao">004.677.029-18</span>
+                </li>
+                <li>
+                    <div class="timer pull-right"><span class="sessionTimeout">18:33</span></div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <button id="btnTopo" title="Rolar para o topo" onclick="ScrollToTop()" class=""></button>
+    <a href="#main-content" class="skip-link">Ir para conteúdo</a>
+    <div class="pnlMarcadorAmbiente"><span style="display: block;height: 5px;"></span></div>
+    <nav class="navbar navbar-default navbar-static-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <div class="navbar-brand completa">
+                    <a href="/EmissorNacional/"><img src="/EmissorNacional/img/logo-nfse-assinatura-horizontal.svg" alt="Logo NFS-e"></a>
+                </div>
+                <div class="navbar-brand simples">
+                    <a href="/EmissorNacional/"><img src="/EmissorNacional/img/logo-header-simples.svg" alt="Logo NFS-e"></a>
+                </div>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="/EmissorNacional/" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="Principal"><div><img src="/EmissorNacional/img/menu-home-35.svg"></div><span class="nome-mobile">Página Principal</span></a>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" data-hover="dropdown">
+                            <div><img src="/EmissorNacional/img/menu-nova-35.svg"><span class="caret"></span></div><span class="nome-mobile">Nova NFS-e</span>
+                        </a>
+                        <ul class="dropdown-menu main-menu" style="right: -5px; margin-top: 5px;">
+                            <li class="dropdown-header titulo-menu">Tipos de emissão:</li>
+                            <li>
+                                <a href="/EmissorNacional/DPS/Pessoas">Emissão completa</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/DPS/Simplificada">Emissão simplificada</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/ByPass/Pessoas">Emissão por decisão administrativa/judicial</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" data-hover="dropdown">
+                            <div><img src="/EmissorNacional/img/menu-notas-35.svg"><span class="caret"></span></div><span class="nome-mobile">Notas</span>
+                        </a>
+                        <ul class="dropdown-menu main-menu" style="right: -5px; margin-top: 5px;">
+                            <li class="dropdown-header titulo-menu">Consultas:</li>
+                            <li>
+                                <a href="/EmissorNacional/Notas/Emitidas">NFS-e Emitidas</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/Notas/Recebidas">NFS-e Recebidas</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/Notas/Rascunhos">Rascunhos</a>
+                            </li>
+                        </ul>
+                    </li>
+
+
+                    <li class="divisor"></li>
+                    <li class="dropdown perfil">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" data-hover="dropdown" style="padding: 11px 20px;">
+
+                            <div class="simples">
+                                <span class="nome">PATRICIA CANAL</span>
+                                <span class="inscricao">
+                                    CPF:
+                                    004.677.029-18
+                                </span>
+                                <span class="caret"></span>
+                            </div>
+
+                            <span class="nome-mobile">Perfil</span>
+                        </a>
+                        <ul class="dropdown-menu main-menu" style="right: 0px; margin-top: 0px;">
+                            <li class="dropdown-header titulo-menu">Meu perfil:</li>
+                            <li>
+                                <a id="btnModalProcuracoes" href="javascript:void(0);">Procuração/Representação</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/Perfil/Configuracao">Configurações</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/Perfil/ServicosFavoritos">Serviços Favoritos</a>
+                            </li>
+                            <li role="separator" class="divider"></li>
+                            <li>
+                                <a href="/EmissorNacional/Login/Sair">Sair com segurança</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <nav class="navbar navbar-default navbar-breadcrumbs">
+        <div class="container">
+            <div class="timer pull-right">Tempo restante da sessão: <span class="sessionTimeout">18:33</span></div>
+            <div class="breadcrumbs">
+                <span class="nome-sistema">
+                    <a href="/EmissorNacional/">
+                        <i class="fa fa-home"></i>Home
+                    </a>
+                </span>
+                <span class="separador">::</span>
+
+                <a href="/EmissorNacional/DPS/Pessoas/NovaNFSe" title="Emissão Completa">Emissão Completa</a>
+                <span class="separador">::</span>
+
+                Emitir NFS-e
+            </div>
+        </div>
+    </nav>
+
+    <div id="main-content" class="container container-fluid-xl container-body">
+
+
+
+
+        <div class="wizard">
+            <div class="wizard-inner">
+                <div class="connecting-line"></div>
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="aberto">
+                        <a href="/EmissorNacional/DPS/Pessoas?idr=TU15TW12cXFNak9zVHZPblVoNVc0dz090">
+                            <span class="round-tab">
+                                <img class="passos-pessoas" src="/EmissorNacional/img/passos-pessoas-aberto-ico.svg">
+                            </span>
+                        </a>
+                        <a href="/EmissorNacional/DPS/Pessoas?idr=TU15TW12cXFNak9zVHZPblVoNVc0dz090" class="tag">
+                            <span class="tag-text">Pessoas</span>
+                        </a>
+                    </li>
+                    <li class="aberto">
+                        <a href="/EmissorNacional/DPS/Servico?idr=TU15TW12cXFNak9zVHZPblVoNVc0dz090">
+                            <span class="round-tab">
+                                <img class="passos-servico" src="/EmissorNacional/img/passos-servico-aberto-ico.svg">
+                            </span>
+                        </a>
+                        <a href="/EmissorNacional/DPS/Servico?idr=TU15TW12cXFNak9zVHZPblVoNVc0dz090" class="tag">
+                            <span class="tag-text">Serviço</span>
+                        </a>
+                    </li>
+                    <li class="aberto">
+                        <a href="/EmissorNacional/DPS/Tributacao?idr=TU15TW12cXFNak9zVHZPblVoNVc0dz090">
+                            <span class="round-tab">
+                                <img class="passos-valores" src="/EmissorNacional/img/passos-valores-aberto-ico.svg">
+                            </span>
+                        </a>
+                        <a href="/EmissorNacional/DPS/Tributacao?idr=TU15TW12cXFNak9zVHZPblVoNVc0dz090" class="tag">
+                            <span class="tag-text">Valores</span>
+                        </a>
+                    </li>
+                    <li class="ativo">
+                        <a href="javascript:void(0);">
+                            <span class="round-tab">
+                                <img class="passos-nfse" src="/EmissorNacional/img/passos-nfse-ativo-ico.svg">
+                            </span>
+                        </a>
+                        <a href="javascript:void(0);" class="tag">
+                            <span class="tag-text">Emitir NFS-e</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+
+
+        <div id="erroAssinatura" class="alert-danger alert" style="display: none;"><span class="icone"></span><a class="close" href="javascript:void(0);"></a></div>
+
+        <input type="hidden" id="hdfIdr" value="TU15TW12cXFNak9zVHZPblVoNVc0dz090">
+        <input type="hidden" id="hdfUsrLogInsc" value="004.677.029-18">
+        <input type="hidden" id="hdfUsrLogNome" value="PATRICIA CANAL">
+        <input type="hidden" id="hdfUsrRepInsc" value="">
+        <input type="hidden" id="hdfUsrRepNome" value="">
+
+        <div class="alert-info alert">
+            <span class="icone"></span>Por favor, revise sua Declaração de Prestação de Serviço (DPS) e confira o cálculo prévio do imposto devido.
+            Se necessário, altere as informações prestadas nos passos anteriores. Em seguida, emita a sua Nota Fiscal de Serviço Eletrônica (NFS-e).
+        </div>
+
+        <div class="pnlCollapse">
+            <h2>Pessoas</h2>
+            <div class="retratil">
+                <h4 class="emissao-titulo">Informações Gerais</h4>
+                <div class="emissao-conteudo">
+                    <dl class="dl-horizontal">
+                        <dt>
+                            Data de Competência:
+                        </dt>
+                        <dd>
+                            29/11/2026
+                        </dd>
+                        <dt>
+                            Preencher as informações IBS/CBS:
+                        </dt>
+                        <dd>
+                            SIM
+                        </dd>
+                        <dt>
+                            Para fins de apuração do IBS/CBS, o destinatário é o próprio adquirente:
+                        </dt>
+                        <dd>
+                            SIM
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+            <div class="retratil">
+                <h4 class="emissao-titulo">Informações do Emitente</h4>
+                <div class="emissao-conteudo">
+                    <dl class="dl-horizontal">
+                        <dt>
+                            Você irá emitir esta NFS-e como:
+                        </dt>
+                        <dd>
+                            PRESTADOR/FORNECEDOR
+                        </dd>
+                    </dl>
+
+                    <dl class="dl-horizontal">
+
+
+
+                        <dt>
+                            CPF:
+                        </dt>
+                        <dd>
+                            <span class="">004.677.029-18</span>
+                        </dd>
+                        <dt>
+                            Indicador Municipal:
+                        </dt>
+                        <dd>
+                            32384
+                        </dd>
+
+                        <dt>
+                            Nome/Razão Social:
+                        </dt>
+                        <dd>
+                            PATRICIA CANAL
+                        </dd>
+
+                        <dt>
+                            Telefone:
+                        </dt>
+                        <dd>
+                            (49)98404-4546
+                        </dd>
+
+                        <dt>
+                            E-mail:
+                        </dt>
+                        <dd>
+                            atendimento@patriciacanal.com.br
+                        </dd>
+
+                    </dl>
+                </div>
+
+
+                <h4 class="emissao-titulo">Tomador/Adquirente do Serviço</h4>
+                <div class="emissao-conteudo">
+                    <dl class="dl-horizontal">
+
+
+
+                        <dt>
+                            CPF:
+                        </dt>
+                        <dd>
+                            <span class="">087.470.479-09</span>
+                        </dd>
+
+                        <dt>
+                            Nome/Razão Social:
+                        </dt>
+                        <dd>
+                            ANA PAULA XAVIER DE OLIVEIRA
+                        </dd>
+
+                        <dt>
+                            Telefone:
+                        </dt>
+                        <dd>
+                            (49)98808-4040
+                        </dd>
+
+                        <dt>
+                            E-mail:
+                        </dt>
+                        <dd>
+                            anapaula@gmail.com
+                        </dd>
+
+                        <dt>
+                            CEP:
+                        </dt>
+                        <dd>
+                            89.812-380
+                        </dd>
+                        <dt>
+                            Município:
+                        </dt>
+                        <dd>
+                            CHAPECO/SC
+                        </dd>
+                        <dt>
+                            Bairro:
+                        </dt>
+                        <dd>
+                            UNIVERSITARIO
+                        </dd>
+                        <dt>
+                            Logradouro:
+                        </dt>
+                        <dd>
+                            R VOLUNTARIOS DA PATRIA - E
+                        </dd>
+                        <dt>
+                            Número:
+                        </dt>
+                        <dd>
+                            100
+                        </dd>
+                        <dt>
+                            Complemento:
+                        </dt>
+                        <dd>
+                            Apto 101
+                        </dd>
+                    </dl>
+
+                </div>
+
+                <div style="text-align: center;padding: 10px 0;">
+                    <a class="btn btn-lg btn-info" href="/EmissorNacional/DPS/Pessoas?idr=TU15TW12cXFNak9zVHZPblVoNVc0dz090">Editar Pessoas</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pnlCollapse">
+            <h2>Serviço</h2>
+            <div class="retratil">
+                <h4 class="emissao-titulo">Serviço Prestado</h4>
+                <div class="emissao-conteudo">
+                    <dl class="dl-horizontal">
+
+
+                        <dt>
+                            Código completo do serviço:
+                        </dt>
+                        <dd>
+                            04.16.01.000
+                        </dd>
+
+                        <dt>
+                            Descrição do serviço:
+                        </dt>
+                        <dd>
+                            Psicologia.
+                        </dd>
+
+                        <dt>
+                            Item da NBS correspondente ao serviço/fornecimento prestado:
+                        </dt>
+                        <dd>
+                            123019800 - Serviços de psicologia
+                        </dd>
+
+                        <dt>
+                            Código indicador da operação:
+                        </dt>
+                        <dd>
+                            030101 - Serviço prestado fisicamente sobre a pessoa ou fruído presencialmente por pessoa física - Estabelecimento do fornecedor como local da prestação
+                        </dd>
+
+
+
+                        <dt>
+                            Local do Fornecimento/Prestação do Serviço:
+                        </dt>
+                        <dd>
+                            CHAPECÓ/SC
+                        </dd>
+
+                        <dt>
+                            Local de Incidência do ISSQN:
+                        </dt>
+                        <dd>
+                            CHAPECÓ/SC
+                        </dd>
+
+                        <dt>
+                            Descrição do Serviço/Fornecimento:
+                        </dt>
+                        <dd>
+                            Serviços de Psicologia/Consultas Psicológicas
+                        </dd>
+
+                    </dl>
+                </div>
+
+
+
+
+
+
+
+                <div style="text-align: center;padding: 10px 0;">
+                    <a class="btn btn-lg btn-info" href="/EmissorNacional/DPS/Servico?idr=TU15TW12cXFNak9zVHZPblVoNVc0dz090">Editar Serviço</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="pnlTributacaoMunicipal" class="pnlCollapse">
+            <h2>Valores</h2>
+            <div class="retratil">
+                <h4 class="emissao-titulo">Valores do Serviço Prestado</h4>
+                <div class="emissao-conteudo">
+                    <dl class="dl-horizontal">
+
+                        <dt>
+                            Valor da operação/serviço prestado:
+                        </dt>
+                        <dd>
+                            R$ 200,00
+                        </dd>
+
+
+
+
+                    </dl>
+                </div>
+
+                <h4 class="emissao-titulo">Tributação Municipal</h4>
+                <div class="emissao-conteudo">
+                    <dl class="dl-horizontal">
+
+                        <dt>
+                            Tributação do ISSQN sobre o serviço prestado:
+                        </dt>
+                        <dd>
+                            Operação Tributável
+                        </dd>
+
+
+                        <dt>
+                            Regime Especial de Tributação:
+                        </dt>
+                        <dd>
+                            Profissional Autônomo
+                        </dd>
+
+                        <dt>
+                            A exigibilidade do recolhimento do ISSQN devido nesta operação está suspensa?
+                        </dt>
+                        <dd>
+
+                        </dd>
+                        <dt>
+                            Há retenção do ISSQN pelo Tomador ou pelo Intermediário?
+                        </dt>
+                        <dd>
+
+                        </dd>
+                        <dt>
+                            Este serviço prestado está amparado por algum benefício municipal?
+                        </dt>
+                        <dd>
+
+                        </dd>
+                        <dt>
+                            Será aplicado algum tipo de Dedução/Redução à base de cálculo do ISSQN?
+                        </dt>
+                        <dd>
+                            Não
+                        </dd>
+
+                    </dl>
+                </div>
+
+                <h4 class="emissao-titulo">Tributação Federal</h4>
+                <div class="emissao-conteudo">
+                    <dl class="dl-horizontal">
+
+                        <dt>
+                            Situação Tributária do PIS/COFINS/CSLL:
+                        </dt>
+                        <dd>
+                            00 - Nenhum
+                        </dd>
+
+                        <dt>
+                            Descrição Contribuições Sociais PIS/COFINS/CSLL:
+                        </dt>
+                        <dd>
+                            0 - PIS/COFINS/CSLL Não Retidos
+                        </dd>
+
+                    </dl>
+                </div>
+
+                <h4 class="emissao-titulo">IBS/CBS</h4>
+                <div class="emissao-conteudo">
+                    <dl class="dl-horizontal">
+
+                        <dt>
+                            Código de Situação Tributária:
+                        </dt>
+                        <dd>
+                            200 - Alíquota reduzida
+                        </dd>
+
+                        <dt>
+                            Código de Classificação Tributária:
+                        </dt>
+                        <dd>
+                            200029 - Fornecimento dos serviços de saúde humana (Anexo III)
+                        </dd>
+
+
+
+
+                    </dl>
+                </div>
+
+                <div style="text-align: center;padding: 10px 0;">
+                    <a class="btn btn-lg btn-info" href="/EmissorNacional/DPS/Tributacao?idr=TU15TW12cXFNak9zVHZPblVoNVc0dz090">Editar Tributação</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pnlCollapse emissao-calculos">
+            <h2>Prévia dos valores da NFS-e</h2>
+            <div class="retratil">
+
+                <h4 class="emissao-titulo">ISSQN calculado</h4>
+                <div class="emissao-conteudo">
+                    <ul class="leaders">
+                        <li class="subItem">
+                            <span>Serviço prestado:</span>
+                            <span>R$ 200,00</span>
+                        </li>
+
+
+                        <li class="subItem">
+                            <span>Base de cálculo:</span>
+                            <span class="vazio">-</span>
+                        </li>
+
+                        <li class="subItem">
+                            <span>Alíquota aplicada:</span>
+                            <span class="vazio">-</span>
+                        </li>
+
+                        <li class="subItem">
+                            <span>
+                                ISSQN
+                                <span>:</span>
+                            </span>
+                            <span class="vazio">-</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <h4 class="emissao-titulo">Tributação federal</h4>
+                <div class="emissao-conteudo">
+                    <ul class="leaders">
+                        <li class="subItem">
+                            <span>
+                                PIS - Débito Apuração Própria:
+                            </span>
+                            <span>
+                                R$ 0,00
+                            </span>
+                        </li>
+                        <li class="subItem">
+                            <span>
+                                COFINS - Débito Apuração Própria:
+                            </span>
+                            <span>
+                                R$ 0,00
+                            </span>
+                        </li>
+                        <li class="subItem">
+                            <span>Imposto de Renda Retido na Fonte (IRRF):</span>
+                            <span>
+                                R$ 0,00
+                            </span>
+                        </li>
+                        <li class="subItem">
+                            <span>Contribuições Sociais - Retidas:</span>
+                            <span>
+                                R$ 0,00
+                            </span>
+                        </li>
+                        <li class="subItem">
+                            <span>Contribuição Previdenciária - Retida:</span>
+                            <span>
+                                R$ 0,00
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <h4 class="emissao-titulo">Valor líquido da NFS-e</h4>
+                <div class="emissao-conteudo">
+                    <ul class="leaders">
+                        <li>
+                            <span>Serviço prestado:</span>
+                            <span>R$ 200,00</span>
+                        </li>
+                        <li>
+                            <span>Valor total de tributos retidos:</span>
+                            <span>
+                                R$ 0,00
+                            </span>
+                        </li>
+                        <li>
+                            <span>Valor líquido da NFS-e:</span>
+                            <span>
+                                R$ 200,00
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <h4 class="emissao-titulo">IBS/CBS</h4>
+                <div class="emissao-conteudo">
+                    <ul class="leaders">
+
+                        <li>
+                            <span>Base de Cálculo IBS/CBS:</span>
+                            <span>
+                                R$ 200,00
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>Valor IBS Total:</span>
+                            <span>
+                                R$ 0,08
+                            </span>
+                        </li>
+                        <li>
+                            <span>Valor CBS Total:</span>
+                            <span>
+                                R$ 0,72
+                            </span>
+                        </li>
+                        <li>
+                            <span>Alíquota Efetiva CBS:</span>
+                            <span>
+                                0,36%
+                            </span>
+                        </li>
+                        <li>
+                            <span>Valor IBS Estadual:</span>
+                            <span>
+                                R$ 0,08
+                            </span>
+                        </li>
+                        <li>
+                            <span>Alíquota Efetiva IBS Estadual:</span>
+                            <span>
+                                0,04%
+                            </span>
+                        </li>
+                        <li>
+                            <span>Valor IBS Municipal:</span>
+                            <span>
+                                R$ 0,00
+                            </span>
+                        </li>
+                        <li>
+                            <span>Alíquota Efetiva IBS Municipal:</span>
+                            <span>
+                                0,00%
+                            </span>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="comandos">
+            <a id="btnVoltar" href="/EmissorNacional/DPS/Tributacao?idr=TU15TW12cXFNak9zVHZPblVoNVc0dz090" class="btn btn-lg btn-info float-left">
+                <img src="/EmissorNacional/img/btn-voltar.svg"><span>Voltar</span>
+            </a>
+            <button id="btnProsseguir" value="DPS" type="button" class="btn btn-lg btn-primary direita">
+                <span>Emitir NFS-e</span><img src="/EmissorNacional/img/btn-avancar.svg">
+            </button>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="parceiros">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-offset-1 col-md-2">
+                        <a href="http://idg.receita.fazenda.gov.br/" target="_blank">
+                            <img src="/EmissorNacional/img/logo-rfb.png" class="logo" alt="Receita Federal do Brasil">
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="http://www.sebrae.com.br/" target="_blank">
+                            <img src="/EmissorNacional/img/logo-sebrae.png" class="logo" alt="Sebrae">
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="http://www.cnm.org.br/" target="_blank">
+                            <img src="/EmissorNacional/img/logo-cnm.png" class="logo" alt="Confederação Nacional dos Municípios">
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="http://www.abrasf.org.br/" target="_blank">
+                            <img src="/EmissorNacional/img/logo-abrasf.png" class="logo" alt="Associação Brasileira das Secretarias de Finanças das Capitais">
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="http://portal.siscomex.gov.br/legislacao/orgaos/secretaria-de-comercio-exterior-secex" target="_blank">
+                            <img src="/EmissorNacional/img/logo-secex.png" class="logo" alt="Secretaria de Comércio Exterior">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="info">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 logo">
+                        <img src="/EmissorNacional/img/logo-nfse-branca-sm.svg" class="logo-branca" alt="NFS-e">
+                    </div>
+                    <div class="col-md-8 versao">
+                        Portal de Gestão NFS-e - Contribuinte | Versão 1.6.0.0
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modalLoading" class="modalBgLoading" style="display:none;">
+        <div class="loading">
+            <div class="spinner">
+                <div class="bounce1"></div>
+                <div class="bounce2"></div>
+                <div class="bounce3"></div>
+            </div>
+            <div class="texto">Por favor, aguarde...</div>
+        </div>
+    </div>
+
+    <div id="modalPessoa" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+            </div>
+        </div>
+    </div>
+
+    <div id="modalCaptcha" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-captcha" role="document">
+            <div class="modal-content">
+            </div>
+        </div>
+    </div>
+
+    <div id="modalProcuracoes" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+            </div>
+        </div>
+    </div>
+
+    <!-- hCaptcha: carregar uma única vez -->
+    <script src="https://js.hcaptcha.com/1/api.js?hl=pt" async="" defer=""></script>
+
+
+</body>
+</html>

@@ -5,6 +5,88 @@
 	ViewData["Title"] = "Pagamentos";
 }
 
+<link rel="stylesheet" href="~/css/easynota-theme.css" asp-append-version="true" />
+<style>
+	.en-page-header {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin-bottom: 20px;
+	}
+
+	.en-logo {
+		height: 44px;
+		width: auto;
+	}
+
+	.en-subtitle {
+		color: var(--en-text-muted);
+		margin: 0;
+		font-size: 0.95rem;
+	}
+
+	.en-card {
+		background-color: var(--en-surface);
+		border: 1px solid var(--en-border);
+		border-radius: 10px;
+		padding: 20px;
+		margin-bottom: 24px;
+		box-shadow: 0 2px 6px rgba(15, 41, 66, 0.04);
+	}
+
+	.en-btn-primary {
+		background-color: var(--en-primary);
+		border-color: var(--en-primary);
+		color: #FFFFFF;
+	}
+
+		.en-btn-primary:hover,
+		.en-btn-primary:focus {
+			background-color: var(--en-primary-dark);
+			border-color: var(--en-primary-dark);
+			color: #FFFFFF;
+		}
+
+	.en-badge {
+		display: inline-block;
+		padding: 4px 10px;
+		border-radius: 999px;
+		font-size: 0.82rem;
+		font-weight: 600;
+	}
+
+	.en-badge-emitida {
+		background-color: rgba(85, 201, 154, 0.22);
+		color: var(--en-accent-dark);
+	}
+
+	.en-badge-pendente {
+		background-color: var(--en-warning-bg);
+		color: var(--en-warning-text);
+	}
+
+	.en-badge-erro {
+		background-color: var(--en-danger-bg);
+		color: var(--en-danger-text);
+	}
+
+	.en-caminho-pdf {
+		font-size: 0.85rem;
+		color: var(--en-text-muted);
+		word-break: break-all;
+	}
+
+</style>
+
+
+<div class="en-page-header">
+	<img src="~/assets/logoEasyNota.svg" alt="Logo EasyNota" width="150" height="150" />
+	<div>
+		<h3 class="mb-0">Confirmação dos pagamentos recebidos</h3>
+		<p class="en-subtitle">Atesta o recebimento do pagamento pelas sessões.</p>
+	</div>
+</div>
+
 @if (!string.IsNullOrWhiteSpace(Model.CpfSessao))
 {
 	<div class="d-flex justify-content-between align-items-center mb-3 px-3 py-2 rounded border">
@@ -24,9 +106,7 @@
 	</div>
 }
 @* FORM PARA SELECIONAR CONSULTAS E REGISTRAR PAGAMENTOS RECEBIDOS *@
-<h2>Registro de Pagamentos de Consultas</h2>
 
-@* [INCLUSAO] Formulário para selecionar uma ou mais consultas e registar o pagamento *@
 <form method="post" class="mb-4">
 	<div class="mb-3">
 		<label class="form-label">Consultas Disponíveis para Pagamento</label>

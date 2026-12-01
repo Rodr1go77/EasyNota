@@ -3,11 +3,69 @@
 @{
 	ViewData["Title"] = "Home page";
 }
+<link rel="stylesheet" href="~/css/easynota-theme.css" asp-append-version="true" />
+
+<style>
+    .en-login-wrapper {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+    }
+
+    /* Cartão principal  */
+    .en-login-card {
+        width: 100%;
+        max-width: 420px;
+        background-color: var(--en-surface);
+        border: 1px solid var(--en-border);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 4px 14px rgba(15, 41, 66, 0.06);
+    }
+
+    /* Cabeçalho interno  */
+    .en-login-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap-reverse;
+        align-content: space-around;
+        justify-content: center;
+    }
+
+    .en-login-logo {
+        height: 120px;
+        width: auto;
+    }
+
+    .en-login-subtitle {
+        color: var(--en-text-muted);
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    /* Botão principal  */
+    .en-btn-login {
+        width: 100%;
+        background-color: var(--en-primary);
+        border-color: var(--en-primary);
+        color: #FFFFFF;
+        font-weight: 600;
+        padding: 10px 16px;
+    }
+
+        .en-btn-login:hover,
+        .en-btn-login:focus {
+            background-color: var(--en-primary-dark);
+            border-color: var(--en-primary-dark);
+            color: #FFFFFF;
+        }
+</style>
 
 <div class="text-center">
-	<div>
-	<h2>Bem vindo ao EasyNota</h2>
-	<img src="~/assets/logoEasyNota.svg" alt="Logotipo EasyNota" width="400" height="400" />
-	</div>
+	<img src="~/assets/logoEasyNota.svg" alt="Logotipo EasyNota" width="350" height="350" />
 
-	</div>
+</div>

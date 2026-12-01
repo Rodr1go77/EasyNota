@@ -1,63 +1,153 @@
 ﻿@page
 @model EasyNota_DES.Pages.PacientesModel
 @{
-
-	ViewData["Title"] = "Cadastro de Pacientes";
-
-
+		ViewData["Title"] = "Cadastro de Pacientes";
 }
+<link rel="stylesheet" href="~/css/easynota-theme.css" asp-append-version="true" />
+<style>
+	.en-page-header {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin-bottom: 20px;
+	}
+
+	.en-logo {
+		height: 44px;
+		width: auto;
+	}
+
+	.en-subtitle {
+		color: var(--en-text-muted);
+		margin: 0;
+		font-size: 0.95rem;
+	}
+
+	.en-card {
+		background-color: var(--en-surface);
+		border: 1px solid var(--en-border);
+		border-radius: 10px;
+		padding: 20px;
+		margin-bottom: 24px;
+		box-shadow: 0 2px 6px rgba(15, 41, 66, 0.04);
+	}
+
+	.en-btn-primary {
+		background-color: var(--en-primary);
+		border-color: var(--en-primary);
+		color: #FFFFFF;
+	}
+
+		.en-btn-primary:hover,
+		.en-btn-primary:focus {
+			background-color: var(--en-primary-dark);
+			border-color: var(--en-primary-dark);
+			color: #FFFFFF;
+		}
+
+	.en-badge {
+		display: inline-block;
+		padding: 4px 10px;
+		border-radius: 999px;
+		font-size: 0.82rem;
+		font-weight: 600;
+	}
+
+	.en-badge-emitida {
+		background-color: rgba(85, 201, 154, 0.22);
+		color: var(--en-accent-dark);
+	}
+
+	.en-badge-pendente {
+		background-color: var(--en-warning-bg);
+		color: var(--en-warning-text);
+	}
+
+	.en-badge-erro {
+		background-color: var(--en-danger-bg);
+		color: var(--en-danger-text);
+	}
+
+	.en-caminho-pdf {
+		font-size: 0.85rem;
+		color: var(--en-text-muted);
+		word-break: break-all;
+	}
+
+</style>
 
 @if (!string.IsNullOrWhiteSpace(Model.MensagemStatus))
 {
-    <div class="alert alert-info" role="alert">
-        @Model.MensagemStatus.Trim()
-    </div>
+	<div class="alert alert-info" role="alert">
+		@Model.MensagemStatus.Trim()
+	</div>
 }
 
-<h2>Cadastro e Consulta de Pacientes</h2>
+<div class="en-page-header">
+	<img src="~/assets/logoEasyNota.svg" alt="Logo EasyNota" width="150" height="150"/>
+	<div>
+		<h3 class="mb-0">Cadastro e Consulta de Pacientes</h3>
+		<p class="en-subtitle">Inclui dados de pacientes e lista os pacientes cadastrados.</p>
+	</div>
+</div>
 
+@if (!string.IsNullOrWhiteSpace(Model.CpfSessao))
+{
+	<div class="d-flex justify-content-between align-items-center mb-3 px-3 py-2 rounded"
+		 style="background-color: var(--en-surface); border: 1px solid var(--en-border);">
+		<span class="en-subtitle">
+			Sessão ativa — CPF: <strong>@Model.CpfSessao</strong>
+		</span>
+		<form method="post" asp-page-handler="Sair" class="m-0">
+			<button type="submit" class="btn btn-sm btn-outline-secondary">
+				Trocar CPF / Sair
+			</button>
+		</form>
+	</div>
+}
 @* Form de Cadastro de Paciente *@
+
 <form method="post" class="mb-4">
-    <div class="row g-3">
-        <div class="col-md-6">
-            <label asp-for="NovoPaciente.Nome" class="form-label">Nome do Paciente</label>
-            <input asp-for="NovoPaciente.Nome" class="form-control" required />
-        </div>
+	<div class="row g-3">
+		<div class="col-md-6">
+			<label asp-for="NovoPaciente.Nome" class="form-label">Nome do Paciente</label>
+			<input asp-for="NovoPaciente.Nome" class="form-control" required />
+		</div>
 
-        <div class="col-md-6">
-            <label asp-for="NovoPaciente.Cpf" class="form-label">CPF</label>
-            <input asp-for="NovoPaciente.Cpf" class="form-control" required />
-        </div>
+		<div class="col-md-6">
+			<label asp-for="NovoPaciente.Cpf" class="form-label">CPF</label>
+			<input asp-for="NovoPaciente.Cpf" class="form-control" required />
+		</div>
 
-        <div class="col-md-6">
-            <label asp-for="NovoPaciente.Telefone" class="form-label">Telefone</label>
-            <input asp-for="NovoPaciente.Telefone" class="form-control" />
-        </div>
+		<div class="col-md-6">
+			<label asp-for="NovoPaciente.Telefone" class="form-label">Telefone</label>
+			<input asp-for="NovoPaciente.Telefone" class="form-control" />
+		</div>
 
-        <div class="col-md-6">
-            <label asp-for="NovoPaciente.Email" class="form-label">E-mail</label>
-            <input asp-for="NovoPaciente.Email" type="email" class="form-control" />
-        </div>
+		<div class="col-md-6">
+			<label asp-for="NovoPaciente.Email" class="form-label">E-mail</label>
+			<input asp-for="NovoPaciente.Email" type="email" class="form-control" />
+		</div>
 
-        <div class="col-md-4">
-            <label asp-for="NovoPaciente.Cep" class="form-label">CEP</label>
-            <input asp-for="NovoPaciente.Cep" class="form-control" />
-        </div>
+		<div class="col-md-4">
+			<label asp-for="NovoPaciente.Cep" class="form-label">CEP</label>
+			<input asp-for="NovoPaciente.Cep" class="form-control" />
+		</div>
 
-        <div class="col-md-4">
-            <label asp-for="NovoPaciente.NumeroLogradouro" class="form-label">Número</label>
-            <input asp-for="NovoPaciente.NumeroLogradouro" class="form-control" />
-        </div>
+		<div class="col-md-4">
+			<label asp-for="NovoPaciente.NumeroLogradouro" class="form-label">Número</label>
+			<input asp-for="NovoPaciente.NumeroLogradouro" class="form-control" />
+		</div>
 
-        <div class="col-md-4">
-            <label asp-for="NovoPaciente.Complemento" class="form-label">Complemento</label>
-            <input asp-for="NovoPaciente.Complemento" class="form-control" />
-        </div>
-    </div>
+		<div class="col-md-4">
+			<label asp-for="NovoPaciente.Complemento" class="form-label">Complemento</label>
+			<input asp-for="NovoPaciente.Complemento" class="form-control" />
+		</div>
+	</div>
 
-    <div class="mt-3">
-        <button type="submit" class="btn btn-primary">Cadastrar Paciente</button>
-    </div>
+	<div class="mt-3">
+		<button type="submit" class="btn btn-primary">Cadastrar Paciente</button>
+	</div>
 </form>
 
 
@@ -65,29 +155,30 @@
 
 @if (Model.Pacientes is null || Model.Pacientes.Count == 0)
 {
-    <p>Nenhum paciente cadastrado até o momento.</p>
+	<p>Nenhum paciente cadastrado até o momento.</p>
 }
 else
 {
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>CPF</th>
-                <th>Telefone</th>
-                <th>E-mail</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var paciente in Model.Pacientes)
-            {
-                <tr>
-                    <td>@paciente.Nome</td>
-                    <td>@paciente.Cpf</td>
-                    <td>@(string.IsNullOrWhiteSpace(paciente.Telefone) ? "-" : paciente.Telefone)</td>
-                    <td>@(string.IsNullOrWhiteSpace(paciente.Email) ? "-" : paciente.Email)</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>Nome</th>
+				<th>CPF</th>
+				<th>Telefone</th>
+				<th>E-mail</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var paciente in Model.Pacientes)
+			{
+				<tr>
+					<td>@paciente.Nome</td>
+					<td>@paciente.Cpf</td>
+					<td>@(string.IsNullOrWhiteSpace(paciente.Telefone) ? "-" : paciente.Telefone)</td>
+					<td>@(string.IsNullOrWhiteSpace(paciente.Email) ? "-" : paciente.Email)</td>
+				</tr>
+			}
+		</tbody>
+	</table>
 }
+

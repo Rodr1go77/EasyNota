@@ -53,7 +53,7 @@ namespace EasyNota_DES.Pages
             HttpContext.Session.SetString(SessaoSenhaKey, Senha);
             HttpContext.Session.SetString(SessaoAutenticadoKey, "true");
 
-            return RedirectToPage("/EmissaoNF");
+            return RedirectToPage("/Pacientes");
 
         }
 

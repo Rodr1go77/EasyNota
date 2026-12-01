@@ -1,0 +1,1396 @@
+﻿<html lang="pt-BR">
+<head>
+    <meta name="viewport" content="width=device-width">
+    <title>NFS-e | Portal Contribuinte</title>
+    <!--link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i" rel="stylesheet"-->
+    <link href="/EmissorNacional/Content/Base?v=pFIejuQkAjItMBe9kttgsOupDt-4ovzYElQSv4EZf-c1" rel="stylesheet">
+
+
+    <link href="/EmissorNacional/Content/Passos?v=35896REhFybRTLmPlxxg1-i_4N4fa8pmYXx2BBtnxqg1" rel="stylesheet">
+
+
+    <script type="text/javascript">
+        window.UrlBase = "https://www.nfse.gov.br/emissornacional/";
+        window.UrlRest = "https://restnfseprod.srv.cd.serpro";
+        window.sessionStorage.setItem("accessToken", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRobWV0aG9kIjoiU0VOSEEiLCJ1bmlxdWVfbmFtZSI6IiIsImluc2NyaWNhbyI6IjAwNDY3NzAyOTE4IiwidGlwb19pbnNjcmljYW8iOiJDUEYiLCJub21lIjoiIiwicm9sZSI6IkNPTlRSSUJVSU5URSIsIm5iZiI6MTc5NjA3NDM3MywiZXhwIjoxNzk2MTY0MzczLCJpYXQiOjE3OTYwNzQzNzMsImlzcyI6Imh0dHA6Ly93d3cuc2VycHJvLmdvdi5iciJ9.ZKewgKNSbfo-SDHmhEj0mIj9JUB-uHOapU9nHccRhgU");
+        window.sessionTimeout = 1200;
+        window.sessionTimeoutAtivo = null;
+    </script>
+    <script src="/EmissorNacional/Scripts/Base?v=XuZeTG-Ea0QBTOkvxaTAV3wo-T1VP4wO9eoDGL4uH2U1"></script>
+    <style type="text/css">
+        .dropdown-submenu:hover > .dropdown-menu {
+            display: none
+        }
+    </style>
+
+
+    <script type="text/javascript">
+        var codMunEmi = 4204202;
+        var codMunIncidencia = 4204202;
+        var dataCompetencia = "2026-11-29";
+        var haMaisDeUmRegime = true;
+        var optanteSimplesNacional = false;
+        var regApuTribSN = 0;
+        var usuarioMei = false;
+        var haIsencaoPorBM = false;
+        var podeAlterarDeducao = false;
+        var podeAlterarRetencao = true;
+        var ehExportacao = false;
+        var munIncidConveniado = true;
+        var ehNfseSubstituicao = false;
+    </script>
+
+    <script src="/EmissorNacional/Scripts/Tributacao?v=tnFvX_hveafqJtZwR4XnaBYvKDLSvf6ilhQ2BuVBINk1"></script>
+
+
+</head>
+<body>
+    <nav class="navbar navbarMini navbar-default navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <div class="navbar-brand">
+                    <a href="/EmissorNacional/"><img src="/EmissorNacional/img/logo-nfse-assinatura-horizontal.svg" alt="Logo NFS-e"></a>
+                </div>
+            </div>
+            <ul class="nav navbar-nav navbar-right">
+                <li>
+                    Logado como: <span class="inscricao">004.677.029-18</span>
+                </li>
+                <li>
+                    <div class="timer pull-right"><span class="sessionTimeout">17:34</span></div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <button id="btnTopo" title="Rolar para o topo" onclick="ScrollToTop()"></button>
+    <a href="#main-content" class="skip-link">Ir para conteúdo</a>
+    <div class="pnlMarcadorAmbiente"><span style="display: block;height: 5px;"></span></div>
+    <nav class="navbar navbar-default navbar-static-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <div class="navbar-brand completa">
+                    <a href="/EmissorNacional/"><img src="/EmissorNacional/img/logo-nfse-assinatura-horizontal.svg" alt="Logo NFS-e"></a>
+                </div>
+                <div class="navbar-brand simples">
+                    <a href="/EmissorNacional/"><img src="/EmissorNacional/img/logo-header-simples.svg" alt="Logo NFS-e"></a>
+                </div>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="/EmissorNacional/" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="Principal"><div><img src="/EmissorNacional/img/menu-home-35.svg"></div><span class="nome-mobile">Página Principal</span></a>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" data-hover="dropdown">
+                            <div><img src="/EmissorNacional/img/menu-nova-35.svg"><span class="caret"></span></div><span class="nome-mobile">Nova NFS-e</span>
+                        </a>
+                        <ul class="dropdown-menu main-menu" style="right: -5px; margin-top: 5px;">
+                            <li class="dropdown-header titulo-menu">Tipos de emissão:</li>
+                            <li>
+                                <a href="/EmissorNacional/DPS/Pessoas">Emissão completa</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/DPS/Simplificada">Emissão simplificada</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/ByPass/Pessoas">Emissão por decisão administrativa/judicial</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" data-hover="dropdown">
+                            <div><img src="/EmissorNacional/img/menu-notas-35.svg"><span class="caret"></span></div><span class="nome-mobile">Notas</span>
+                        </a>
+                        <ul class="dropdown-menu main-menu" style="right: -5px; margin-top: 5px;">
+                            <li class="dropdown-header titulo-menu">Consultas:</li>
+                            <li>
+                                <a href="/EmissorNacional/Notas/Emitidas">NFS-e Emitidas</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/Notas/Recebidas">NFS-e Recebidas</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/Notas/Rascunhos">Rascunhos</a>
+                            </li>
+                        </ul>
+                    </li>
+
+
+                    <li class="divisor"></li>
+                    <li class="dropdown perfil">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" data-hover="dropdown" style="padding: 11px 20px;">
+
+                            <div class="simples">
+                                <span class="nome">PATRICIA CANAL</span>
+                                <span class="inscricao">
+                                    CPF:
+                                    004.677.029-18
+                                </span>
+                                <span class="caret"></span>
+                            </div>
+
+                            <span class="nome-mobile">Perfil</span>
+                        </a>
+                        <ul class="dropdown-menu main-menu" style="right: 0px; margin-top: 0px;">
+                            <li class="dropdown-header titulo-menu">Meu perfil:</li>
+                            <li>
+                                <a id="btnModalProcuracoes" href="javascript:void(0);">Procuração/Representação</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/Perfil/Configuracao">Configurações</a>
+                            </li>
+                            <li>
+                                <a href="/EmissorNacional/Perfil/ServicosFavoritos">Serviços Favoritos</a>
+                            </li>
+                            <li role="separator" class="divider"></li>
+                            <li>
+                                <a href="/EmissorNacional/Login/Sair">Sair com segurança</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <nav class="navbar navbar-default navbar-breadcrumbs">
+        <div class="container">
+            <div class="timer pull-right">Tempo restante da sessão: <span class="sessionTimeout">17:34</span></div>
+            <div class="breadcrumbs">
+                <span class="nome-sistema">
+                    <a href="/EmissorNacional/">
+                        <i class="fa fa-home"></i>Home
+                    </a>
+                </span>
+                <span class="separador">::</span>
+
+                <a href="/EmissorNacional/DPS/Pessoas/NovaNFSe" title="Emissão Completa">Emissão Completa</a>
+                <span class="separador">::</span>
+
+                Tributação
+            </div>
+        </div>
+    </nav>
+
+    <div id="main-content" class="container container-fluid-xl container-body">
+
+
+
+
+        <div class="wizard">
+            <div class="wizard-inner">
+                <div class="connecting-line"></div>
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="aberto">
+                        <a href="/EmissorNacional/DPS/Pessoas?idr=MU1lVDFyR0l3VEZUSzRQa1JhR2ltQT090">
+                            <span class="round-tab">
+                                <img class="passos-pessoas" src="/EmissorNacional/img/passos-pessoas-aberto-ico.svg">
+                            </span>
+                        </a>
+                        <a href="/EmissorNacional/DPS/Pessoas?idr=MU1lVDFyR0l3VEZUSzRQa1JhR2ltQT090" class="tag">
+                            <span class="tag-text">Pessoas</span>
+                        </a>
+                    </li>
+                    <li class="aberto">
+                        <a href="/EmissorNacional/DPS/Servico?idr=MU1lVDFyR0l3VEZUSzRQa1JhR2ltQT090">
+                            <span class="round-tab">
+                                <img class="passos-servico" src="/EmissorNacional/img/passos-servico-aberto-ico.svg">
+                            </span>
+                        </a>
+                        <a href="/EmissorNacional/DPS/Servico?idr=MU1lVDFyR0l3VEZUSzRQa1JhR2ltQT090" class="tag">
+                            <span class="tag-text">Serviço</span>
+                        </a>
+                    </li>
+                    <li class="ativo">
+                        <a href="javascript:void(0);">
+                            <span class="round-tab">
+                                <img class="passos-valores" src="/EmissorNacional/img/passos-valores-ativo-ico.svg">
+                            </span>
+                        </a>
+                        <a href="javascript:void(0);" class="tag">
+                            <span class="tag-text">Valores</span>
+                        </a>
+                    </li>
+                    <li class="fechado">
+                        <a href="javascript:void(0);">
+                            <span class="round-tab">
+                                <img class="passos-nfse" src="/EmissorNacional/img/passos-nfse-fechado-ico.svg">
+                            </span>
+                        </a>
+                        <a href="javascript:void(0);" class="tag">
+                            <span class="tag-text">Emitir NFS-e</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+
+
+
+        <form action="/EmissorNacional/DPS/Tributacao?idr=MU1lVDFyR0l3VEZUSzRQa1JhR2ltQT090" class="formdps" method="post">
+            <input type="hidden" id="hdfIdr" value="MU1lVDFyR0l3VEZUSzRQa1JhR2ltQT090">
+            <input type="hidden" id="AliquotaParametrizada" value="4,00">
+            <input type="hidden" id="AliquotaAplicada" value="4,00">
+            <input type="hidden" id="DataCompetencia" value="2026-11-29">
+            <input type="hidden" id="CodMunIncidencia" value="4204202">
+            <input type="hidden" id="IdConvenioIncidencia" value="84">
+            <input type="hidden" id="CodCompletoServico" value="04.16.01.000">
+            <input type="hidden" id="TipoInscricaoEmitente" value="1">
+            <input type="hidden" id="InscricaoEmitente" value="00467702918">
+            <input type="hidden" id="InscricaoTomador" value="087.470.479-09">
+            <input type="hidden" id="InscricaoIntermediario">
+            <input type="hidden" id="CodigoSubitem" value="04.16.01">
+            <input type="hidden" id="hdfMunicipioConveniado" value="value">
+            <input type="hidden" id="hdfPercentalMaximoDescontoBCPorBM" value="0">
+            <input type="hidden" id="hdfNivelInfoTomador" value="2">
+            <input type="hidden" id="hdfNivelInfoIntermediario" value="0">
+            <input type="hidden" id="MensagemBaseCalculoMenorPermitido" value="O ISSQN não pode ser objeto de redução de base de cálculo que resulte em carga tributária menor que a decorrente da aplicação da alíquota mínima de 2,0% do valor do serviço, exceto para os serviços a que se referem aos subitens 042201, 042301, 050901, 070201, 070202, 070501, 070502, 090201, 090202, 100101, 100102, 100103, 100104, 100105, 100201, 100202, 100301, 100401, 100402, 100403, 100501, 100502, 100601, 100701, 100801, 100901, 101001, 150101, 150102, 150103, 150104, 150105, 151001, 151002, 151003, 151004, 151005, 160101, 160102, 160103, 160104, 160201, 170501, 170601, 171001, 171002, 171101, 171102, 171201, 210101, 250301, da lista de serviços nacional do Sistema Nacional NFS-e.">
+            <input type="hidden" id="MensagemValorServico" value="O valor do serviço deve ser maior ou igual ao somatório dos valores informados para Desconto Incondicionado, Desconto Condicionado, Deduções/Reduções, Benefício Municipal, valores de tributos devidos (CP, IRRF, CSLL), e valores dos tributos se retidos (PIS, COFINS, ISSQN).">
+            <input type="hidden" id="MensagemValorServicoMenorSomatorioDiDedRedBm" value="O valor do serviço deve ser maior ou igual ao somatório dos valores informados para Desconto Incondicionado, Deduções/Reduções e Benefício Municipal.">
+            <input type="hidden" id="hdfEhObraSinac" value="false">
+            <input type="hidden" id="hdfEhSitEspecialDedReceitaBrutaSinac" value="false">
+            <input type="hidden" id="hdfCodigoNBS" value="123019800">
+            <input type="hidden" id="hdfPreencherInfoIBSCBS" value="true">
+            <input id="ISSQN_RegimeEspecialParametrizado" name="ISSQN.RegimeEspecialParametrizado" type="hidden" value="NENHUM"><input data-val="true" data-val-required="The AliquotaDeveSerInformada field is required." id="ISSQN_AliquotaDeveSerInformada" name="ISSQN.AliquotaDeveSerInformada" type="hidden" value="False"><input id="ISSQN_TipoImunidade" name="ISSQN.TipoImunidade" type="hidden" value=""><input id="ValorTributos_PreencherInfoIBSCBS" name="ValorTributos.PreencherInfoIBSCBS" type="hidden" value="SIM"><input id="ValorTributos_ExigeGrupoTributacaoRegular" name="ValorTributos.ExigeGrupoTributacaoRegular" type="hidden" value=""><input id="ValorTributos_PermiteDiferimento" name="ValorTributos.PermiteDiferimento" type="hidden" value=""><input id="ValorTributos_PossibilidadeCreditoPresumido" name="ValorTributos.PossibilidadeCreditoPresumido" type="hidden" value="">    <div id="pnlValores" class="pnlCollapse">
+                <h2>Valores do Fornecimento/Serviço Prestado</h2>
+                <div class="retratil">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group form-group-lg">
+                                <label class="control-label"><span>Valor da operação/serviço prestado<span class="asterisco">*</span></span><a class="" data-content="Valor total cobrado pela operação/serviço prestado." data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                <div class="input-group"><span class="input-group-addon sem-borda-direita ">R$</span><input class="form-control monetario sem-borda-esquerda aceita-zero" data-val="true" data-val-number="O campo Valor da operação/serviço prestado deve ser um número." id="Valores_ValorServico" inputmode="numeric" maxlength="22" name="Valores.ValorServico" type="text" value=""></div>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="Valores.ValorServico" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group form-group-lg">
+                                <label class="control-label"><span>Valor recebido pelo intermediário</span><a class="" data-content="Valor total recebido pelo intermediário." data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                <div class="input-group"><span class="input-group-addon sem-borda-direita blocked">R$</span><input class="form-control monetario sem-borda-esquerda aceita-zero" data-val="true" data-val-number="O campo Valor recebido pelo intermediário deve ser um número." id="Valores_ValorRecebidoIntermediario" inputmode="numeric" maxlength="22" name="Valores.ValorRecebidoIntermediario" readonly="readonly" type="text" value=""></div>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="Valores.ValorRecebidoIntermediario" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group form-group-lg">
+                                <label class="control-label"><span>Desconto incondicionado</span><a class="" data-content="Desconto oferecido sem que haja necessidade de alguma condição seja cumprida para obtenção do desconto. O desconto incondicionado, concedido por vontade do prestador sem qualquer imposição, reduzirá o valor do serviço prestado." data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                <div class="input-group"><span class="input-group-addon sem-borda-direita blocked">R$</span><input class="form-control monetario" data-val="true" data-val-number="O campo Desconto incondicionado deve ser um número." id="Valores_ValorDescontoIncondicionado" inputmode="numeric" maxlength="22" name="Valores.ValorDescontoIncondicionado" readonly="readonly" type="text" value=""></div>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="Valores.ValorDescontoIncondicionado" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group form-group-lg">
+                                <label class="control-label"><span>Desconto condicionado</span><a class="" data-content="Desconto oferecido desde que alguma condição seja cumprida para obtenção do desconto. O desconto condicionado, depende de alguma condição posterior à emissão da NFS-e. A base de cálculo não é reduzida pelo desconto condicionado." data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                <div class="input-group"><span class="input-group-addon sem-borda-direita blocked">R$</span><input class="form-control monetario" data-val="true" data-val-number="O campo Desconto condicionado deve ser um número." id="Valores_ValorDescontoCondicionado" inputmode="numeric" maxlength="22" name="Valores.ValorDescontoCondicionado" readonly="readonly" type="text" value=""></div>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="Valores.ValorDescontoCondicionado" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="pnlTribMun" class="pnlCollapse">
+                <h2>Tributação Municipal</h2>
+                <div class="retratil">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6">
+                            <div class="form-group form-group-lg">
+                                <label class="control-label"><span>Tributação do ISSQN sobre o serviço prestado</span></label>
+                                <select class="form-control form-chosen" id="ISSQN_TributacaoISSQN" name="ISSQN.TributacaoISSQN" readonly="readonly" style="display: none;">
+                                    <option value="">Selecione...</option>
+                                    <option selected="selected" value="1">Operação Tributável</option>
+                                    <option value="2">Imunidade</option>
+                                    <option value="3">Exportação de Serviço</option>
+                                    <option value="4">Não incidência</option>
+                                </select><div class="chosen-container chosen-container-single chosen-container-single-nosearch chosen-disabled" style="width: 100%;" title="" id="ISSQN_TributacaoISSQN_chosen"><a class="chosen-single" tabindex="-1"><span>Operação Tributável</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" readonly="" disabled=""></div><ul class="chosen-results"></ul></div></div>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.TributacaoISSQN" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6">
+                            <div class="form-group form-group-lg">
+                                <label class="control-label"><span>Regime Especial de Tributação<span class="asterisco">*</span></span><a class="" data-content="Regime de Tributração diferenciado não necessariamente relacionado ao valor do serviço" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                <select class="form-control form-chosen" id="ISSQN_RegimeEspecial" name="ISSQN.RegimeEspecial" readonly="readonly" style="display: none;">
+                                    <option value="">Selecione...</option>
+                                    <option selected="selected" value="0">Nenhum</option>
+                                    <option value="2">Estimativa</option>
+                                    <option value="5">Profissional Autônomo</option>
+                                </select><div class="chosen-container chosen-container-single chosen-container-single-nosearch chosen-disabled" style="width: 100%;" title="" id="ISSQN_RegimeEspecial_chosen"><a class="chosen-single" tabindex="-1"><span>Nenhum</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" readonly="" disabled=""></div><ul class="chosen-results"></ul></div></div>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.RegimeEspecial" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pnlOperacaoTributavel">
+                        <hr>
+                        <div class="form-group form-group-lg" style="padding-top: 10px;">
+                            <label class="control-label"><span>A exigibilidade do recolhimento do ISSQN devido nesta operação está suspensa?<span class="asterisco">*</span></span></label>
+                            <div class="radio-options">
+                                <div class="inline-block">
+                                    <div class="radiobutton "><label><input disabled="true" id="ISSQN_HaSuspensao" name="ISSQN.HaSuspensao" type="radio" value="0">Não<span class="cr"><i class="cr-icon"></i></span></label></div>
+                                </div>
+                                <div>
+                                    <div class="radiobutton "><label><input disabled="true" id="ISSQN_HaSuspensao" name="ISSQN.HaSuspensao" type="radio" value="1">Sim<span class="cr"><i class="cr-icon"></i></span></label></div>
+                                </div>
+                            </div>
+                            <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.HaSuspensao" data-valmsg-replace="true"></span>
+                        </div>
+                        <div id="pnlSuspensao" class="row" style="display:none;">
+                            <div class="col-md-6">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Tipo de suspensão<span class="asterisco">*</span></span></label>
+                                    <select class="form-control form-chosen" id="ISSQN_TipoSuspensaoISSQN" name="ISSQN.TipoSuspensaoISSQN" style="display: none;">
+                                        <option value="">Selecione...</option>
+                                        <option value="1">Exigibilidade Suspensa por decisão judicial</option>
+                                        <option value="2">Exigibilidade Suspensa por processo administrativo</option>
+                                    </select><div class="chosen-container chosen-container-single chosen-container-single-nosearch" style="width: 100%;" title="" id="ISSQN_TipoSuspensaoISSQN_chosen"><a class="chosen-single" tabindex="-1"><span>Selecione...</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" readonly=""></div><ul class="chosen-results"></ul></div></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.TipoSuspensaoISSQN" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Número do processo<span class="asterisco">*</span></span></label>
+                                    <input class="form-control num30pos" data-val="true" data-val-length="The field Número do processo must be a string with a maximum length of 30." data-val-length-max="30" id="ISSQN_NumeroProcesso" maxlength="30" name="ISSQN.NumeroProcesso" type="text" value="">
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.NumeroProcesso" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="form-group form-group-lg" style="padding-top: 10px;">
+                            <label class="control-label"><span>Há retenção do ISSQN pelo Tomador ou pelo Intermediário?<span class="asterisco">*</span></span></label>
+                            <div id="pnlRetencaoMensagem" class="bd-callout bd-callout-info" style="display:none;">
+
+                            </div>
+                            <div class="radio-options">
+                                <div class="inline-block">
+                                    <div class="radiobutton "><label><input disabled="true" id="ISSQN_HaRetencao" name="ISSQN.HaRetencao" type="radio" value="0">Não<span class="cr"><i class="cr-icon"></i></span></label></div>
+                                </div>
+                                <div>
+                                    <div class="radiobutton "><label><input disabled="true" id="ISSQN_HaRetencao" name="ISSQN.HaRetencao" type="radio" value="1">Sim<span class="cr"><i class="cr-icon"></i></span></label></div>
+                                </div>
+                            </div>
+                            <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.HaRetencao" data-valmsg-replace="true"></span>
+                        </div>
+                        <div id="pnlRetencao" style="display:none;">
+                            <div class="form-group form-group-lg" style="padding-top: 10px;">
+                                <label class="control-label"><span>Informe abaixo por quem o imposto será retido<span class="asterisco">*</span></span></label>
+                                <div class="radio-options">
+                                    <div class="inline-block">
+                                        <div class="radiobutton "><label><input id="ISSQN_TipoRetencao" name="ISSQN.TipoRetencao" type="radio" value="2">Retido pelo Tomador<span class="cr"><i class="cr-icon"></i></span></label></div>
+                                        <span style="padding-right: 18px">|</span>
+                                        <span id="spnTomador" style="padding-right: 15px">
+                                            087.470.479-09 - ANA PAULA XAVIER DE OLIVEIRA
+                                        </span>
+                                    </div>
+                                    <div class="inline-block">
+                                        <div class="radiobutton "><label><input id="ISSQN_TipoRetencao" name="ISSQN.TipoRetencao" type="radio" value="3">Retido pelo Intermediário<span class="cr"><i class="cr-icon"></i></span></label></div>
+                                        <span style="padding-right: 18px">|</span>
+                                        <span id="spnIntermediario" style="padding-right: 15px">
+                                            Não informado
+                                        </span>
+                                    </div>
+                                </div>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.TipoRetencao" data-valmsg-replace="true"></span>
+                            </div>
+
+                            <div id="pnlComandosPessoas" style="margin-bottom:15px;">
+                                <button type="button" class="btn btn-lg btn-info btnAlterarPessoa" data-idr="MU1lVDFyR0l3VEZUSzRQa1JhR2ltQT090" data-tipopessoa="2">
+                                    <img src="/EmissorNacional/img/btn-editar.svg"> Editar Tomador
+                                </button>
+                                <button type="button" class="btn btn-lg btn-info btnAlterarPessoa" data-idr="MU1lVDFyR0l3VEZUSzRQa1JhR2ltQT090" data-tipopessoa="3">
+                                    <img src="/EmissorNacional/img/btn-novo.svg"> Incluir Intermediário
+                                </button>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div id="pnlAliquotaInformada" style="display:none;">
+                            <div id="pnlMsgMunicipioNaoConveniado" class="bd-callout bd-callout-info">
+                                O município de incidência do ISSQN definido para esta NFS-e é Chapecó/SC. Na data de competência
+                                informada (29/11/2026) este município não possui convênio com
+                                o Sistema Nacional da NFS-e. Por este motivo, a alíquota do ISSQN deve ser informada manualmente no campo abaixo.
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group form-group-lg" style="padding-top: 10px;">
+                                        <label class="control-label"><span>Informe o valor da alíquota<span class="asterisco">*</span></span></label>
+                                        <div class="input-group"><input class="form-control percentual" data-val="true" data-val-number="O campo Informe o valor da alíquota deve ser um número." id="ISSQN_AliquotaInformada" maxlength="6" name="ISSQN.AliquotaInformada" readonly="readonly" type="text" value=""><span class="input-group-addon sem-borda-esquerda blocked">%</span></div>
+                                        <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.AliquotaInformada" data-valmsg-replace="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                        </div>
+
+                        <div class="form-group form-group-lg" style="padding-top: 10px;">
+                            <label class="control-label"><span>Este serviço prestado está amparado por algum benefício municipal?<span class="asterisco">*</span></span></label>
+                            <div class="radio-options">
+
+                                <div class="inline-block">
+
+                                    <div class="radiobutton "><label><input disabled="true" id="ISSQN_HaBeneficioMunicipal" name="ISSQN.HaBeneficioMunicipal" type="radio" value="0">Não<span class="cr"><i class="cr-icon"></i></span></label></div>
+                                </div>
+                                <div>
+
+                                    <div class="radiobutton "><label><input disabled="true" id="ISSQN_HaBeneficioMunicipal" name="ISSQN.HaBeneficioMunicipal" type="radio" value="1">Sim<span class="cr"><i class="cr-icon"></i></span></label></div>
+                                </div>
+                            </div>
+                            <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.HaBeneficioMunicipal" data-valmsg-replace="true"></span>
+                        </div>
+                        <div id="pnlBeneficioMunicipal" style="display:none;">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group form-group-lg">
+                                        <label class="control-label"><span>Identificação do Benefício Municipal (BM)<span class="asterisco">*</span></span><a class="" data-content="O identificador do benefício municipal consiste em um código numérico de 14 posições gerado pelo Sistema Nacional da NFS-e para identificar unicamente o benefício de um determinado município. Em caso de dúvidas sobre o preenchimento desta informação, entre em contato com a administração do município de incidência indicado." data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                        <select class="form-control form-chosen" data-val="true" data-val-length="The field Identificação do Benefício Municipal (BM) must be a string with a maximum length of 200." data-val-length-max="200" id="ISSQN_IdBM" name="ISSQN.IdBM" style="display: none;">
+                                            <option value=""></option>
+                                        </select><div class="chosen-container chosen-container-single chosen-container-single-nosearch" style="width: 100%;" title="" id="ISSQN_IdBM_chosen"><a class="chosen-single chosen-default" tabindex="-1"><span></span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" readonly=""></div><ul class="chosen-results"></ul></div></div>                                <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.IdBM" data-valmsg-replace="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="pnlBeneficioMunicipalValor" style="display:none;">
+                                <div class="bd-callout bd-callout-info">
+                                    O valor monetário a ser informado para redução da BC do ISSQN tem previsão legal pelo benefício municipal selecionado acima.<br>
+                                    Este valor deve ser inferior a R$ <span id="ISSQN_spanBaseDeCalculo"></span>, que é o valor da BC do ISSQN calculada até o momento.
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group form-group-lg">
+                                            <input data-val="true" data-val-required="The ValorMonetarioReducaoBCObrigatorio field is required." id="ISSQN_ValorMonetarioReducaoBCObrigatorio" name="ISSQN.ValorMonetarioReducaoBCObrigatorio" type="hidden" value="False">
+                                            <label class="control-label"><span>Valor para redução da BC<span class="asterisco">*</span></span></label>
+                                            <div class="input-group"><span class="input-group-addon sem-borda-direita ">R$</span><input class="form-control monetario" data-val="true" data-val-number="O campo Valor para redução da BC deve ser um número." id="ISSQN_ValorMonetarioReducaoBC" inputmode="numeric" maxlength="22" name="ISSQN.ValorMonetarioReducaoBC" type="text" value=""></div>
+                                            <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.ValorMonetarioReducaoBC" data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="pnlBeneficioMunicipalPercentual" style="display:none;">
+                                <div class="bd-callout bd-callout-info">
+                                    O percentual a ser informado para redução da base de cálculo do ISSQN tem previsão legal pelo benefício municipal selecionado acima.<br>
+                                    Este percentual deve ser superior a 0% e inferior ou igual a <span id="ISSQN_spanReducaoBC"></span>%, conforme indicado pelo município de incidência do ISSQN.
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group form-group-lg">
+                                            <input data-val="true" data-val-required="The ValorPercentualReducaoBCObrigatorio field is required." id="ISSQN_ValorPercentualReducaoBCObrigatorio" name="ISSQN.ValorPercentualReducaoBCObrigatorio" type="hidden" value="False">
+                                            <label class="control-label"><span>Percentual para redução da BC<span class="asterisco">*</span></span></label>
+                                            <div class="input-group"><input class="form-control percentual" data-val="true" data-val-number="O campo Percentual para redução da BC deve ser um número." id="ISSQN_ValorPercentualReducaoBC" maxlength="6" name="ISSQN.ValorPercentualReducaoBC" type="text" value=""><span class="input-group-addon sem-borda-esquerda ">%</span></div>
+                                            <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.ValorPercentualReducaoBC" data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="form-group form-group-lg" style="padding-top: 10px;">
+                            <label class="control-label"><span>Será aplicado algum tipo de Dedução/Redução à base de cálculo do ISSQN?<span class="asterisco">*</span></span></label>
+                            <div class="bd-callout bd-callout-info">
+                                Na data de competência informada, o município de incidência definido para esta NFS-e não permite nenhum tipo de redução da base de cálculo do ISSQN.
+                            </div>
+                            <input value="NAO" id="ISSQN_HaDeducaoReducao" name="ISSQN.HaDeducaoReducao" type="hidden">                    <div class="radio-options">
+
+
+
+                            </div>
+                            <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.HaDeducaoReducao" data-valmsg-replace="true"></span>
+                        </div>
+                        <div id="pnlDeducaoReducao" style="display:none;">
+                            <input type="hidden" name="DeducaoReducao.TipoDeducaoReducaoObrigatorio" id="DeducaoReducao_TipoDeducaoReducaoObrigatorio" value="NAO">
+
+                            <div class="form-group form-group-lg">
+                                <label class="control-label"><span>Selecione abaixo um dos tipos disponíveis<span class="asterisco">*</span></span></label>
+                                <div class="radio-options">
+                                </div>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="DeducaoReducao.TipoDeducaoReducao" data-valmsg-replace="true"></span>
+                            </div>
+                            <div id="pnlDeducaoValor" style="display:none;">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group form-group-lg">
+                                            <label class="control-label"><span>Valor<span class="asterisco">*</span></span><a class="" data-content="Parte do valor do documento apto a ser utilizado como dedução" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                            <div class="input-group"><span class="input-group-addon sem-borda-direita ">R$</span><input class="form-control monetario" data-val="true" data-val-number="O campo Valor deve ser um número." id="DeducaoReducao_ValorMonetario" inputmode="numeric" maxlength="22" name="DeducaoReducao.ValorMonetario" type="text" value=""></div>
+                                            <span class="field-validation-valid text-danger" data-valmsg-for="DeducaoReducao.ValorMonetario" data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="pnlDeducaoPercentual" style="display:none;">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group form-group-lg">
+                                            <label class="control-label"><span>Percentual<span class="asterisco">*</span></span><a class="" data-content="Percentual do valor do documento apto a ser utilizado como dedução" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                            <div class="input-group"><input class="form-control percentual" data-val="true" data-val-number="O campo Percentual deve ser um número." id="DeducaoReducao_ValorPercentual" maxlength="6" name="DeducaoReducao.ValorPercentual" type="text" value=""><span class="input-group-addon sem-borda-esquerda ">%</span></div>
+                                            <span class="field-validation-valid text-danger" data-valmsg-for="DeducaoReducao.ValorPercentual" data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group form-group-lg">
+                                            <label class="control-label"><span>Valor Calculado</span><a class="" data-content="Valor monetário calculado a partir do percentual informado" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                            <div class="input-group"><span class="input-group-addon sem-borda-direita blocked">R$</span><input class="form-control monetario" data-val="true" data-val-number="O campo Valor Calculado deve ser um número." id="DeducaoReducao_ValorCalculado" inputmode="numeric" maxlength="22" name="DeducaoReducao.ValorCalculado" readonly="readonly" type="text" value=""></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="pnlDeducaoDocumentos" style="display:none;">
+                                <input id="hdfIdr" type="hidden" value="MU1lVDFyR0l3VEZUSzRQa1JhR2ltQT090">
+                                <div class="bd-callout bd-callout-info">
+                                    Podem ser informados os seguintes documentos: NFS-e, NF-e, Outras NFS-e, NF/NFS (modelos não eletrônicos),
+                                    Outros Documentos Fiscais e Outros Documentos.
+                                </div>
+                                <button id="btnIncluirDocumentoDeducao" type="button" class="btn btn-lg btn-info">
+                                    <img src="/EmissorNacional/img/btn-novo.svg"><span>Incluir Documento</span>
+                                </button>
+                                <div class="lista" style="padding-top:10px;">
+
+                                </div>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="DeducaoReducao.Documentos" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div id="pnlTribMunValores" style="padding-top: 10px;">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group form-group-lg">
+                                        <label class="control-label"><span>Alíquota</span><a class="" data-content="Valor percentual informado na tela &quot;Serviço&quot; para o cálculo do ISSQN" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                        <div class="input-group"><input class="form-control percentual" data-val="true" data-val-number="O campo Alíquota deve ser um número." id="ISSQN_Aliquota" maxlength="6" name="ISSQN.Aliquota" placeholder="-" readonly="readonly" type="text" value=""><span class="input-group-addon sem-borda-esquerda blocked">%</span></div>
+                                        <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.Aliquota" data-valmsg-replace="true"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group form-group-lg" style="display: block /*none*/;">
+                                        <label class="control-label"><span>BC ISSQN</span><a class="" data-content="Base de Cálculo = Valor total do serviço - Valor Total das Deduções - Valor do Desconto Incondicionado" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                        <div class="input-group"><span class="input-group-addon sem-borda-direita blocked">R$</span><input class="form-control monetario" data-val="true" data-val-number="O campo BC ISSQN deve ser um número." id="ISSQN_BaseDeCalculo" inputmode="numeric" maxlength="22" name="ISSQN.BaseDeCalculo" placeholder="-" readonly="readonly" type="text" value=""></div>
+                                        <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.BaseDeCalculo" data-valmsg-replace="true"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group form-group-lg" style="display: block /*none*/;">
+                                        <label class="control-label"><span>Valor ISSQN</span><a class="" data-content="Valor do imposto a ser recolhido para pagamento ao município" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                        <div class="input-group"><span class="input-group-addon sem-borda-direita blocked">R$</span><input class="form-control monetario" data-val="true" data-val-number="O campo Valor ISSQN deve ser um número." id="ISSQN_Valor" inputmode="numeric" maxlength="22" name="ISSQN.Valor" placeholder="-" readonly="readonly" type="text" value=""></div>
+                                        <span class="field-validation-valid text-danger" data-valmsg-for="ISSQN.Valor" data-valmsg-replace="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div id="pnlTributacaoFederal" class="pnlCollapse">
+                <h2>Tributação Federal</h2>
+                <div class="retratil">
+                    <input data-val="true" data-val-required="The EhObrigatorio field is required." id="TributacaoFederal_PISCofins_EhObrigatorio" name="TributacaoFederal.PISCofins.EhObrigatorio" type="hidden" value="False">
+                    <div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Situação Tributária do PIS/COFINS</span></label>
+                                    <select class="form-control form-chosen" id="TributacaoFederal_PISCofins_SituacaoTributaria" name="TributacaoFederal.PISCofins.SituacaoTributaria" readonly="readonly" style="display: none;">
+                                        <option value="">Selecione...</option>
+                                        <option value="0">00 - Nenhum</option>
+                                        <option value="1">01 - Operação Tributável com Alíquota Básica</option>
+                                        <option value="2">02 - Operação Tributável com Alíquota Diferenciada</option>
+                                        <option value="3">03 - Operação Tributável com Alíquota por Unidade de Medida de Produto</option>
+                                        <option value="4">04 - Operação Tributável monofásica - Revenda a Alíquota Zero</option>
+                                        <option value="5">05 - Operação Tributável por Substituição Tributária</option>
+                                        <option value="6">06 - Operação Tributável a Alíquota Zero</option>
+                                        <option value="7">07 - Operação Isenta da Contribuição</option>
+                                        <option value="8">08 - Operação sem Incidência da Contribuição</option>
+                                        <option value="9">09 - Operação com Suspensão da Contribuição</option>
+                                        <option value="49">49 - Outras Operações de Saída</option>
+                                        <option value="50">50 - Operação com Direito a Crédito – Vinculada Exclusivamente a Receita Tributada no Mercado Interno</option>
+                                        <option value="51">51 - Operação com Direito a Crédito – Vinculada Exclusivamente a Receita Não-Tributada no Mercado Interno</option>
+                                        <option value="52">52 - Operação com Direito a Crédito – Vinculada Exclusivamente a Receita de Exportação</option>
+                                        <option value="53">53 - Operação com Direito a Crédito – Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno</option>
+                                        <option value="54">54 - Operação com Direito a Crédito – Vinculada a Receitas Tributadas no Mercado Interno e de Exportação</option>
+                                        <option value="55">55 - Operação com Direito a Crédito – Vinculada a Receitas Não Tributadas no Mercado Interno e de Exportação</option>
+                                        <option value="56">56 - Operação com Direito a Crédito – Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno e de Exportação</option>
+                                        <option value="60">60 - Crédito Presumido – Operação de Aquisição Vinculada Exclusivamente a Receita Tributada no Mercado Interno</option>
+                                        <option value="61">61 - Crédito Presumido – Operação de Aquisição Vinculada Exclusivamente a Receita Não-Tributada no Mercado Interno</option>
+                                        <option value="62">62 - Crédito Presumido – Operação de Aquisição Vinculada Exclusivamente a Receita de Exportação</option>
+                                        <option value="63">63 - Crédito Presumido – Operação de Aquisição Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno</option>
+                                        <option value="64">64 - Crédito Presumido – Operação de Aquisição Vinculada a Receitas Tributadas no Mercado Interno e de Exportação</option>
+                                        <option value="65">65 - Crédito Presumido – Operação de Aquisição Vinculada a Receitas Não-Tributadas no Mercado Interno e de Exportação</option>
+                                        <option value="66">66 - Crédito Presumido – Operação de Aquisição Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno e de Exportação</option>
+                                        <option value="67">67 - Crédito Presumido – Outras Operações</option>
+                                        <option value="70">70 - Operação de Aquisição sem Direito a Crédito</option>
+                                        <option value="71">71 - Operação de Aquisição com Isenção</option>
+                                        <option value="72">72 - Operação de Aquisição com Suspensão</option>
+                                        <option value="73">73 - Operação de Aquisição a Alíquota Zero</option>
+                                        <option value="74">74 - Operação de Aquisição sem Incidência da Contribuição</option>
+                                        <option value="75">75 - Operação de Aquisição por Substituição Tributária</option>
+                                        <option value="98">98 - Outras Operações de Entrada</option>
+                                        <option value="99">99 - Outras Operações</option>
+                                    </select><div class="chosen-container chosen-container-single chosen-disabled" style="width: 100%;" title="" id="TributacaoFederal_PISCofins_SituacaoTributaria_chosen"><a class="chosen-single" tabindex="-1"><span>Selecione...</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" disabled=""></div><ul class="chosen-results"></ul></div></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="TributacaoFederal.PISCofins.SituacaoTributaria" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="pnlPISCOFINS" style="display: none;">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group form-group-lg">
+                                        <label class="control-label"><span>BC PIS/COFINS</span></label>
+                                        <div class="input-group"><span class="input-group-addon sem-borda-direita ">R$</span><input class="form-control monetario" data-val="true" data-val-number="O campo BC PIS/COFINS deve ser um número." id="TributacaoFederal_PISCofins_BaseDeCalculo" inputmode="numeric" maxlength="22" name="TributacaoFederal.PISCofins.BaseDeCalculo" type="text" value=""></div>
+                                        <span class="field-validation-valid text-danger" data-valmsg-for="TributacaoFederal.PISCofins.BaseDeCalculo" data-valmsg-replace="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="valoresPISCOFINS" class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group form-group-lg">
+                                        <label class="control-label"><span>PIS - Alíquota</span></label>
+                                        <div class="input-group"><input class="form-control percentual sem-borda-direita " data-val="true" data-val-number="O campo PIS - Alíquota deve ser um número." id="TributacaoFederal_PISCofins_AliquotaPIS" maxlength="6" name="TributacaoFederal.PISCofins.AliquotaPIS" type="text" value=""><span class="input-group-addon sem-borda-esquerda ">%</span></div>
+                                        <span class="field-validation-valid text-danger" data-valmsg-for="TributacaoFederal.PISCofins.AliquotaPIS" data-valmsg-replace="true"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group form-group-lg">
+                                        <label class="control-label"><span>PIS - Débito Apuração Própria</span><a class="" data-content="Programa de Integração Social (PIS) é uma contribuição social federal de natureza tributária, devidas pelas pessoas jurídicas, com objetivo de financiar o pagamento do seguro-desemprego, abono e participação na receita dos órgãos e entidades para os trabalhadores privados regidos pela Consolidação das Leis do Trabalho (CLT), sendo administrado pela Caixa Econômica Federal." data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                        <div class="input-group"><span class="input-group-addon sem-borda-direita blocked">R$</span><input class="form-control monetario sem-borda-esquerda " data-val="true" data-val-number="O campo PIS - Débito Apuração Própria deve ser um número." id="TributacaoFederal_PISCofins_ValorPIS" inputmode="numeric" maxlength="22" name="TributacaoFederal.PISCofins.ValorPIS" readonly="readonly" type="text" value=""></div>
+                                        <span class="field-validation-valid text-danger" data-valmsg-for="TributacaoFederal.PISCofins.ValorPIS" data-valmsg-replace="true"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group form-group-lg">
+                                        <label class="control-label"><span>COFINS - Alíquota</span></label>
+                                        <div class="input-group"><input class="form-control percentual sem-borda-direita " data-val="true" data-val-number="O campo COFINS - Alíquota deve ser um número." id="TributacaoFederal_PISCofins_AliquotaCOFINS" maxlength="6" name="TributacaoFederal.PISCofins.AliquotaCOFINS" type="text" value=""><span class="input-group-addon sem-borda-esquerda ">%</span></div>
+                                        <span class="field-validation-valid text-danger" data-valmsg-for="TributacaoFederal.PISCofins.AliquotaCOFINS" data-valmsg-replace="true"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group form-group-lg">
+                                        <label class="control-label"><span>COFINS - Débito Apuração Própria</span><a class="" data-content="Contribuição para o Financiamento da Seguridade Social (COFINS) é uma contribuição social federal de natureza tributária, incidente sobre a receita bruta das empresas em geral, destinada a financiar a seguridade social, a qual abrange a previdência social, a saúde e a assistência social. O regime de apuração não cumulativa da COFINS foi instituído pela Lei nº 10.833, de 29 de dezembro de 2003." data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                        <div class="input-group"><span class="input-group-addon sem-borda-direita blocked">R$</span><input class="form-control monetario sem-borda-esquerda " data-val="true" data-val-number="O campo COFINS - Débito Apuração Própria deve ser um número." id="TributacaoFederal_PISCofins_ValorCOFINS" inputmode="numeric" maxlength="22" name="TributacaoFederal.PISCofins.ValorCOFINS" readonly="readonly" type="text" value=""></div>
+                                        <span class="field-validation-valid text-danger" data-valmsg-for="TributacaoFederal.PISCofins.ValorCOFINS" data-valmsg-replace="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group form-group-lg" style="padding-top: 10px;">
+                                    <label class="control-label"><span>Tipo de retenção do PIS/COFINS/CSLL</span></label>
+                                    <select class="form-control form-chosen" id="TributacaoFederal_PISCofins_TipoRetencao" name="TributacaoFederal.PISCofins.TipoRetencao" readonly="readonly" style="display: none;">
+                                        <option value="">Selecione...</option>
+                                        <option value="0">0 - PIS/COFINS/CSLL Não Retidos</option>
+                                        <option value="3">3 - PIS/COFINS/CSLL Retidos</option>
+                                        <option value="4">4 - PIS/COFINS Retidos, CSLL Não Retido</option>
+                                        <option value="5">5 - PIS Retido, COFINS/CSLL Não Retido</option>
+                                        <option value="6">6 - COFINS Retido, PIS/CSLL Não Retido</option>
+                                        <option value="7">7 - PIS Não Retido, COFINS/CSLL Retidos</option>
+                                        <option value="8">8 - PIS/COFINS Não Retidos, CSLL Retido</option>
+                                        <option value="9">9 - COFINS Não Retido, PIS/CSLL Retidos</option>
+                                    </select><div class="chosen-container chosen-container-single chosen-container-single-nosearch chosen-disabled" style="width: 100%;" title="" id="TributacaoFederal_PISCofins_TipoRetencao_chosen"><a class="chosen-single" tabindex="-1"><span>Selecione...</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" readonly="" disabled=""></div><ul class="chosen-results"></ul></div></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="TributacaoFederal.PISCofins.TipoRetencao" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>IRRF</span><a class="" data-content="Imposto de Renda Retido na Fonte (IRRF) é uma obrigação tributária federal em que a pessoa jurídica ou equiparada, está obrigada a reter do beneficiário da renda, o imposto correspondente, nos termos estabelecidos pelo Regulamento do Imposto de Renda." data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                    <div class="input-group"><span class="input-group-addon sem-borda-direita blocked">R$</span><input class="form-control monetario" data-val="true" data-val-number="O campo IRRF deve ser um número." id="TributacaoFederal_ValorIRRF" inputmode="numeric" maxlength="22" name="TributacaoFederal.ValorIRRF" readonly="readonly" type="text" value=""></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="TributacaoFederal.ValorIRRF" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Contribuições Sociais - Retidas</span><a class="" data-content="Neste campo serão consideradas todas as contribuições que compõem os valores retidos de PIS, COFINS e CSLL." data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                    <div class="input-group"><span class="input-group-addon sem-borda-direita blocked">R$</span><input class="form-control monetario" data-val="true" data-val-number="O campo Contribuições Sociais - Retidas deve ser um número." id="TributacaoFederal_ValorCSLL" inputmode="numeric" maxlength="22" name="TributacaoFederal.ValorCSLL" readonly="readonly" type="text" value=""></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="TributacaoFederal.ValorCSLL" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Contribuição Previdenciária - Retida</span><a class="" data-content="A Contribuição Previdenciária (CP) é um tributo federal e é composta pelo Risco Ambiental do Trabalho (RAT) ou Seguro de Acidente do Trabalho (SAT) e pela Contribuição Previdenciária Patronal (CPP). Essas contribuições são calculadas pela aplicação de uma alíquota sobre o total das remunerações pagas ou creditadas, no decorrer do mês, aos segurados empregados e trabalhadores avulsos e são destinadas ao financiamento da Seguridade Social. As contribuições mencionadas estão regidas pela lei 8.212/1991" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                    <div class="input-group"><span class="input-group-addon sem-borda-direita blocked">R$</span><input class="form-control monetario" data-val="true" data-val-number="O campo Contribuição Previdenciária - Retida deve ser um número." id="TributacaoFederal_ValorCP" inputmode="numeric" maxlength="22" name="TributacaoFederal.ValorCP" readonly="readonly" type="text" value=""></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="TributacaoFederal.ValorCP" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="pnlValorIBSCBS" class="pnlCollapse">
+                <h2>IBS/CBS</h2>
+                <div class="retratil">
+                    <div class="bd-callout bd-callout-info">
+                        Selecione os códigos de Situação e Classificação Tributária apropriados para o IBS/CBS.
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group form-group-lg">
+                                <label class="control-label"><span>Código de Situação Tributária<span class="asterisco">*</span></span><a class="" data-content="Para emissões com IBS/CBS destacado as informações referentes ao Código de Situação Tributária (CST) devem ser preenchidas." data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                <select class="form-control form-chosen" id="ValorTributos_CodigoSituacaoTributaria" name="ValorTributos.CodigoSituacaoTributaria" readonly="readonly" style="display: none;">
+                                    <option value=""></option>
+                                    <option value="000">000 - Tributação integral</option>
+                                    <option value="010">010 - Tributação com alíquotas uniformes</option>
+                                    <option value="011">011 - Tributação com alíquotas uniformes reduzidas</option>
+                                    <option value="200">200 - Alíquota reduzida</option>
+                                    <option value="220">220 - Alíquota fixa</option>
+                                    <option value="221">221 - Alíquota fixa proporcional</option>
+                                    <option value="222">222 - Redução de Base de Cálculo</option>
+                                    <option value="400">400 - Isenção</option>
+                                    <option value="410">410 - Imunidade e não incidência</option>
+                                    <option value="510">510 - Diferimento</option>
+                                    <option value="515">515 - Diferimento com redução de alíquota</option>
+                                    <option value="550">550 - Suspensão</option>
+                                    <option value="800">800 - Transferência de crédito</option>
+                                    <option value="811">811 - Ajustes</option>
+                                    <option value="820">820 - Tributação em documento específico</option>
+                                    <option value="830">830 - Exclusão de base de cálculo</option>
+                                </select><div class="chosen-container chosen-container-single chosen-disabled" style="width: 100%;" title="" id="ValorTributos_CodigoSituacaoTributaria_chosen"><a class="chosen-single chosen-default" tabindex="-1"><span></span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" disabled=""></div><ul class="chosen-results"></ul></div></div>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.CodigoSituacaoTributaria" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group form-group-lg">
+                                <label class="control-label"><span>Código de Classificação Tributária<span class="asterisco">*</span></span><a class="" data-content="Para emissões com IBS/CBS destacado as informações referentes ao Código de Classificação Tributária (cClassTrib) devem ser preenchidas." data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                <select class="form-control form-chosen" id="ValorTributos_CodigoClassificacaoTributaria" name="ValorTributos.CodigoClassificacaoTributaria" readonly="readonly" style="display: none;">
+                                    <option value=""></option>
+                                    <option value="000001">000001 - Situações tributadas integralmente pelo IBS e CBS.</option>
+                                    <option value="000002">000002 - Exploração de via</option>
+                                    <option value="000003">000003 - Regime automotivo - projetos incentivados (art. 311)</option>
+                                    <option value="000004">000004 - Regime automotivo - projetos incentivados (art. 312)</option>
+                                    <option value="000005">000005 - Operação com EAC destinado à mistura com gasolina A, mas com saída do biocombustível com destinação diversa</option>
+                                    <option value="000006">000006 - Situações tributadas integralmente pelo IBS e CBS realizadas por autônomo</option>
+                                    <option value="010001">010001 - Operações do FGTS não realizadas pela Caixa Econômica Federal</option>
+                                    <option value="010002">010002 - Operações do serviço financeiro</option>
+                                    <option value="011001">011001 - Planos de assistência funerária.</option>
+                                    <option value="011002">011002 - Planos de assistência à saúde</option>
+                                    <option value="011003">011003 - Intermediação de planos de assistência à saúde</option>
+                                    <option value="011004">011004 - Concursos e prognósticos</option>
+                                    <option value="011005">011005 - Planos de assistência à saúde de animais domésticos</option>
+                                    <option value="200001">200001 - Serviços de transporte de bens até as zonas de processamento de exportação e bens exportados a partir das zonas de processamento de exportação</option>
+                                    <option value="200002">200002 - Fornecimento ou importação para produtor rural não contribuinte ou TAC</option>
+                                    <option value="200003">200003 - Vendas de produtos destinados à alimentação humana (Anexo I)</option>
+                                    <option value="200004">200004 - Fornecimento de dispositivos médicos (Anexo XII)</option>
+                                    <option value="200005">200005 - Fornecimento de dispositivos médicos para órgãos da administração pública e entidades de saúde imunes (Anexo IV)</option>
+                                    <option value="200006">200006 - Situação de emergência de saúde pública reconhecida pelo Poder público</option>
+                                    <option value="200007">200007 - Fornecimento dos dispositivos de acessibilidade próprios para pessoas com deficiência (Anexo XIII)</option>
+                                    <option value="200008">200008 - Fornecimento dos dispositivos de acessibilidade próprios para pessoas com deficiência adquiridos por órgãos da administração pública (Anexo V)</option>
+                                    <option value="200009">200009 - Fornecimento dos medicamentos registrados na Anvisa</option>
+                                    <option value="200010">200010 - Fornecimento dos medicamentos registrados na Anvisa, adquiridos por órgãos da administração pública</option>
+                                    <option value="200011">200011 - Fornecimento das composições para nutrição enteral e parenteral quando adquiridas por órgãos da administração pública (Anexo VI)</option>
+                                    <option value="200012">200012 - Situação de emergência de saúde pública reconhecida pelo Poder público</option>
+                                    <option value="200013">200013 - Fornecimento de tampões higiênicos, absorventes higiênicos internos ou externos</option>
+                                    <option value="200014">200014 - Fornecimento dos produtos hortícolas, frutas e ovos (Anexo XV)</option>
+                                    <option value="200015">200015 - Venda de automóveis de passageiros de fabricação nacional adquiridos por motoristas profissionais ou pessoas com deficiência</option>
+                                    <option value="200016">200016 - Prestação de serviços de pesquisa e desenvolvimento por Instituição Científica, Tecnológica e de Inovação (ICT)</option>
+                                    <option value="200017">200017 - Operações relacionadas ao FGTS</option>
+                                    <option value="200018">200018 - Operações de resseguro e retrocessão</option>
+                                    <option value="200019">200019 - Importador dos serviços financeiros contribuinte</option>
+                                    <option value="200020">200020 - Operação praticada por sociedades cooperativas optantes por regime específico do IBS e CBS</option>
+                                    <option value="200021">200021 - Serviços de transporte público coletivo de passageiros ferroviário e hidroviário</option>
+                                    <option value="200022">200022 - Operação originada fora da ZFM que destine bem material industrializado a contribuinte estabelecido na ZFM</option>
+                                    <option value="200023">200023 - Operação realizada por indústria incentivada que destine bem material intermediário para outra indústria incentivada na ZFM</option>
+                                    <option value="200024">200024 - Operação originada fora das Áreas de Livre Comércio destinadas a contribuinte estabelecido nas Áreas de Livre Comércio</option>
+                                    <option value="200025">200025 - Fornecimento dos serviços de educação relacionados ao Programa Universidade para Todos (Prouni)</option>
+                                    <option value="200026">200026 - Locação de imóveis localizados nas zonas reabilitadas</option>
+                                    <option value="200027">200027 - Operações de locação, cessão onerosa e arrendamento de bens imóveis</option>
+                                    <option value="200028">200028 - Fornecimento dos serviços de educação (Anexo II)</option>
+                                    <option value="200029">200029 - Fornecimento dos serviços de saúde humana (Anexo III)</option>
+                                    <option value="200030">200030 - Venda dos dispositivos médicos (Anexo IV)</option>
+                                    <option value="200031">200031 - Fornecimento dos dispositivos de acessibilidade próprios para pessoas com deficiência (Anexo V)</option>
+                                    <option value="200032">200032 - Fornecimento dos medicamentos registrados na Anvisa ou produzidos por farmácias de manipulação, ressalvados os medicamentos sujeitos à alíquota zero</option>
+                                    <option value="200033">200033 - Fornecimento das composições para nutrição enteral e parenteral (Anexo VI)</option>
+                                    <option value="200034">200034 - Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)</option>
+                                    <option value="200035">200035 - Fornecimento dos produtos de higiene pessoal e limpeza (Anexo VIII)</option>
+                                    <option value="200036">200036 - Fornecimento de produtos agropecuários, aquícolas, pesqueiros, florestais e extrativistas vegetais in natura</option>
+                                    <option value="200037">200037 - Fornecimento de serviços ambientais de conservação ou recuperação da vegetação nativa</option>
+                                    <option value="200038">200038 - Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)</option>
+                                    <option value="200039">200039 - Fornecimento dos bens e serviços relacionados com produções nacionais artísticas, culturais, de eventos, jornalísticas e audiovisuais (Anexo X)</option>
+                                    <option value="200040">200040 - Fornecimento de serviços de comunicação institucional à administração pública</option>
+                                    <option value="200041">200041 - Fornecimento de serviço de educação desportiva (art. 141. I)</option>
+                                    <option value="200042">200042 - Fornecimento de serviço de gestão e exploração do desporto (art. 141. II)</option>
+                                    <option value="200043">200043 - Fornecimento à administração pública dos serviços e dos bens relativos à soberania (Anexo XI)</option>
+                                    <option value="200044">200044 - Operações e prestações de serviços de segurança da informação e segurança cibernética desenvolvidos por sociedade que tenha sócio brasileiro (Anexo XI)</option>
+                                    <option value="200045">200045 - Operações relacionadas a projetos de reabilitação urbana de zonas históricas e de áreas críticas de recuperação e reconversão urbanística</option>
+                                    <option value="200046">200046 - Operações com bens imóveis</option>
+                                    <option value="200047">200047 - Bares e Restaurantes</option>
+                                    <option value="200048">200048 - Hotelaria, Parques de Diversão e Parques Temáticos</option>
+                                    <option value="200049">200049 - Transporte coletivo de passageiros rodoviário, ferroviário e hidroviário</option>
+                                    <option value="200050">200050 - Serviços de transporte aéreo regional coletivo de passageiros ou de carga</option>
+                                    <option value="200051">200051 - Agências de Turismo</option>
+                                    <option value="200052">200052 - Prestação de serviços de profissões intelectuais</option>
+                                    <option value="200053">200053 - Fornecimento de medicamentos registrados na Anvisa, quando  classificados como soros ou vacinas</option>
+                                    <option value="200054">200054 - Fornecimento de bem material pela cooperativa de produção agropecuária a associado não sujeito ao regime regular do IBS e da CBS</option>
+                                    <option value="200055">200055 - Fornecimento dos serviços com redução de alíquota de 60% realizado por autônomo</option>
+                                    <option value="200056">200056 - Fornecimento dos serviços com redução de alíquota de 30% realizado por autônomo</option>
+                                    <option value="221001">221001 - Locação, cessão onerosa ou arrendamento de bem imóvel com alíquota sobre a receita bruta</option>
+                                    <option value="221002">221002 - Incorporação imobiliária submetida ao regime especial de tributação</option>
+                                    <option value="221003">221003 - Incorporação imobiliária submetida ao regime especial de tributação</option>
+                                    <option value="221004">221004 - Alienação de imóvel decorrente de parcelamento do solo</option>
+                                    <option value="222001">222001 - Transporte internacional de passageiros, caso os trechos de ida e volta sejam vendidos em conjunto</option>
+                                    <option value="400001">400001 - Fornecimento de serviços de transporte público coletivo de passageiros rodoviário e metroviário</option>
+                                    <option value="400002">400002 - Fornecimento de serviços de transporte público coletivo de passageiros rodoviário e metroviário com medição por quilômetro rodado</option>
+                                    <option value="400003">400003 - Bagagens</option>
+                                    <option value="400004">400004 - Remessas internacionais</option>
+                                    <option value="410001">410001 - Fornecimento de bonificações quando constem no documento fiscal e que não dependam de evento posterior</option>
+                                    <option value="410002">410002 - Transferências entre estabelecimentos pertencentes ao mesmo contribuinte</option>
+                                    <option value="410003">410003 - Doações e amostras grátis sem contraprestação em benefício do doador</option>
+                                    <option value="410004">410004 - Exportações de bens e serviços</option>
+                                    <option value="410005">410005 - Fornecimentos realizados pela União, pelos Estados, pelo Distrito Federal e pelos Municípios</option>
+                                    <option value="410006">410006 - Fornecimentos realizados por entidades religiosas e templos de qualquer culto</option>
+                                    <option value="410007">410007 - Fornecimentos realizados por partidos políticos, entidades sindicais e instituições de educação e de assistência social</option>
+                                    <option value="410008">410008 - Fornecimentos de livros, jornais, periódicos e do papel destinado a sua impressão</option>
+                                    <option value="410009">410009 - Fornecimentos de fonogramas e videofonogramas musicais produzidos no Brasil</option>
+                                    <option value="410010">410010 - Fornecimentos de serviço de comunicação nas modalidades de radiodifusão sonora e de sons e imagens de recepção livre e gratuita</option>
+                                    <option value="410011">410011 - Fornecimentos de ouro, quando definido em lei como ativo financeiro ou instrumento cambial</option>
+                                    <option value="410012">410012 - Fornecimento de condomínio edilício não optante pelo regime regular</option>
+                                    <option value="410013">410013 - Exportações de combustíveis</option>
+                                    <option value="410014">410014 - Fornecimento de produtor rural não contribuinte</option>
+                                    <option value="410015">410015 - Fornecimento por transportador autônomo não contribuinte</option>
+                                    <option value="410016">410016 - Fornecimento ou aquisição de resíduos sólidos</option>
+                                    <option value="410017">410017 - Aquisição de bem móvel com crédito presumido sob condição de revenda realizada</option>
+                                    <option value="410018">410018 - Operações relacionadas aos fundos garantidores e executores de políticas públicas</option>
+                                    <option value="410019">410019 - Exclusão da gorjeta na base de cálculo no fornecimento de alimentação</option>
+                                    <option value="410020">410020 - Exclusão do valor de intermediação na base de cálculo no fornecimento de alimentação</option>
+                                    <option value="410021">410021 - Contribuição de que trata o art. 149-A da Constituição Federal</option>
+                                    <option value="410022">410022 - Consolidação da propriedade do bem pelo credor</option>
+                                    <option value="410023">410023 - Alienação de bens móveis ou imóveis que tenham sido objeto de garantia em que o prestador da garantia não seja contribuinte</option>
+                                    <option value="410024">410024 - Consolidação da propriedade do bem pelo grupo de consórcio</option>
+                                    <option value="410025">410025 - Alienação de bem que tenha sido objeto de garantia em que o prestador da garantia não seja contribuinte</option>
+                                    <option value="410026">410026 - Doação e amostras grátis com anulação de crédito</option>
+                                    <option value="410027">410027 - Exportação de serviço ou de bem imaterial</option>
+                                    <option value="410028">410028 - Operações com bens imóveis realizadas por pessoas físicas não consideradas contribuintes</option>
+                                    <option value="410029">410029 - Operações acobertadas somente pelo ICMS</option>
+                                    <option value="410030">410030 - Estorno de crédito por perecimento, deteriorização, roubo, furto ou extravio.</option>
+                                    <option value="410031">410031 - Fornecimento em período anterior ao início de vigência de incidências de CBS e IBS</option>
+                                    <option value="410032">410032 - Tributos incidentes na operação que não integram a base de cálculo do IBS e da CBS</option>
+                                    <option value="410033">410033 - Operações de Fundos de Investimento Imobiliário (FII) e Fundos de Investimento nas Cadeias Produtivas do Agronegócio (Fiagro)</option>
+                                    <option value="410034">410034 - Operações de fundos de investimento</option>
+                                    <option value="410035">410035 - Fornecimento realizado por nanoempreendedor</option>
+                                    <option value="410036">410036 - Descontos financeiros em nota fatura</option>
+                                    <option value="410037">410037 - Importação os bens materiais sem incidência de IBS e CBS</option>
+                                    <option value="410999">410999 - Operações não onerosas sem previsão de tributação, não especificadas anteriormente</option>
+                                    <option value="510001">510001 - Operações, sujeitas a diferimento, com energia elétrica, relativas à importação, geração, comercialização, distribuição e transmissão</option>
+                                    <option value="515001">515001 - Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)</option>
+                                    <option value="550001">550001 - Exportações de bens materiais</option>
+                                    <option value="550002">550002 - Regime de Trânsito</option>
+                                    <option value="550003">550003 - Regimes de Depósito (art. 85)</option>
+                                    <option value="550004">550004 - Regimes de Depósito (art. 87)</option>
+                                    <option value="550005">550005 - Regimes de Depósito (art. 87, Parágrafo único)</option>
+                                    <option value="550006">550006 - Regimes de Permanência Temporária com suspensão total</option>
+                                    <option value="550007">550007 - Regimes de Aperfeiçoamento (Recof)</option>
+                                    <option value="550008">550008 - Importação de bens para o Regime de Repetro-Temporário</option>
+                                    <option value="550009">550009 - GNL-Temporário</option>
+                                    <option value="550010">550010 - Repetro-Permanente</option>
+                                    <option value="550011">550011 - Repetro-Industrialização</option>
+                                    <option value="550012">550012 - Repetro-Nacional</option>
+                                    <option value="550013">550013 - Repetro-Entreposto</option>
+                                    <option value="550014">550014 - Zona de Processamento de Exportação</option>
+                                    <option value="550015">550015 - Regime Tributário para Incentivo à Modernização e à Ampliação da Estrutura Portuária</option>
+                                    <option value="550016">550016 - Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura</option>
+                                    <option value="550017">550017 - Regime Tributário para Incentivo à Atividade Naval - Renaval (Art. 107, I)</option>
+                                    <option value="550018">550018 - Desoneração da aquisição de bens de capital</option>
+                                    <option value="550019">550019 - Importação de bem material por indústria incentivada para utilização na ZFM</option>
+                                    <option value="550020">550020 - Áreas de livre comércio</option>
+                                    <option value="550021">550021 - Industrialização destinada a exportações</option>
+                                    <option value="550022">550022 - Regime Especial de Incentivos para a Produção de Hidrogênio de Baixa Emissão de Carbono (Rehidro)</option>
+                                    <option value="550023">550023 - Operações com hidrocarbonetos líquidos derivados de petróleo não combustíveis ou de gás natural, inclusive nafta</option>
+                                    <option value="550024">550024 - Regime Tributário para Incentivo à Atividade Naval - Renaval (Art. 107, II)</option>
+                                    <option value="550025">550025 - Regime Tributário para Incentivo à Atividade Naval - Renaval (Art. 107, III)</option>
+                                    <option value="550026">550026 - Regimes de admissão temporária com suspensão total do pagamento dos tributos (ZFM)</option>
+                                    <option value="550027">550027 - Regimes de Aperfeiçoamento (Drawback)</option>
+                                    <option value="550028">550028 - Regimes de Aperfeiçoamento (Admissão temporária)</option>
+                                    <option value="550029">550029 - Zona de Processamento de Exportação</option>
+                                    <option value="620001">620001 - Tributação monofásica sobre combustíveis</option>
+                                    <option value="620002">620002 - Tributação monofásica com responsabilidade pela retenção sobre combustíveis</option>
+                                    <option value="620003">620003 - Tributação monofásica com responsabilidade de retenção de tributos por terceiros</option>
+                                    <option value="620004">620004 - Tributação monofásica sobre mistura de EAC com gasolina A em percentual superior ao obrigatório</option>
+                                    <option value="620005">620005 - Tributação monofásica sobre mistura de EAC com gasolina A em percentual inferior ao obrigatório</option>
+                                    <option value="620006">620006 - Tributação monofásica sobre combustíveis cobrada anteriormente</option>
+                                    <option value="620007">620007 - Perecimento, deteriorização, roubo, furto ou extravio no regime monofásico</option>
+                                    <option value="800001">800001 - Fusão, cisão ou incorporação</option>
+                                    <option value="800002">800002 - Transferência de crédito do associado, inclusive as cooperativas singulares</option>
+                                    <option value="810001">810001 - Crédito presumido de IBS sobre o valor apurado nos fornecimentos a partir da ZFM</option>
+                                    <option value="811001">811001 - Anulação de Crédito por Saídas Imunes/Isentas</option>
+                                    <option value="811002">811002 - Débitos de notas fiscais não processadas na apuração</option>
+                                    <option value="811003">811003 - Desenquadramento do Simples Nacional</option>
+                                    <option value="820001">820001 - Documento com informações de fornecimento de serviços de planos de assistência à saúde elencados no art. 234 da Lei Complementar nº214, de 2025</option>
+                                    <option value="820002">820002 - Documento com informações de fornecimento de serviços de planos de assistência funerária</option>
+                                    <option value="820003">820003 - Documento com informações de fornecimento de serviços de planos de assistência à saúde de animais domésticos</option>
+                                    <option value="820004">820004 - Documento com informações de prestação de serviços de consursos de prognósticos</option>
+                                    <option value="820005">820005 - Documento com informações de alienação de bens imóveis</option>
+                                    <option value="820006">820006 - Documento com informações de fornecimento de serviços de exploração de via</option>
+                                    <option value="820007">820007 - Documento com informações de fornecimento de serviços financeiros</option>
+                                    <option value="820008">820008 - Documento com informações de fornecimento de serviço continuado, mas com tributação realizada em fatura anterior</option>
+                                    <option value="820009">820009 - Fornecimentos declarados e tributados em outro documento</option>
+                                    <option value="830001">830001 - Documento com exclusão da BC da CBS e do IBS de energia elétrica fornecida pela distribuidora à UC</option>
+                                </select><div class="chosen-container chosen-container-single chosen-disabled" style="width: 100%;" title="" id="ValorTributos_CodigoClassificacaoTributaria_chosen"><a class="chosen-single chosen-default" tabindex="-1"><span></span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" disabled=""></div><ul class="chosen-results"></ul></div></div>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.CodigoClassificacaoTributaria" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pnlValorIBSCBS_ExigeGrupoTributacaoRegular" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Código de Situação Tributária Regular<span class="asterisco">*</span></span></label>
+                                    <select class="form-control form-chosen" id="ValorTributos_InfoTributacaoRegular_CodigoSituacaoTributariaRegular" name="ValorTributos.InfoTributacaoRegular.CodigoSituacaoTributariaRegular" readonly="readonly" selected="selected" style="display: none;">
+                                        <option value=""></option>
+                                        <option value="000">000 - Tributação integral</option>
+                                        <option value="010">010 - Tributação com alíquotas uniformes</option>
+                                        <option value="011">011 - Tributação com alíquotas uniformes reduzidas</option>
+                                        <option value="200">200 - Alíquota reduzida</option>
+                                        <option value="220">220 - Alíquota fixa</option>
+                                        <option value="221">221 - Alíquota fixa proporcional</option>
+                                        <option value="222">222 - Redução de Base de Cálculo</option>
+                                        <option value="400">400 - Isenção</option>
+                                        <option value="410">410 - Imunidade e não incidência</option>
+                                        <option value="510">510 - Diferimento</option>
+                                        <option value="515">515 - Diferimento com redução de alíquota</option>
+                                        <option value="550">550 - Suspensão</option>
+                                        <option value="800">800 - Transferência de crédito</option>
+                                        <option value="811">811 - Ajustes</option>
+                                        <option value="820">820 - Tributação em documento específico</option>
+                                        <option value="830">830 - Exclusão de base de cálculo</option>
+                                    </select><div class="chosen-container chosen-container-single chosen-disabled" style="width: 100%;" title="" id="ValorTributos_InfoTributacaoRegular_CodigoSituacaoTributariaRegular_chosen"><a class="chosen-single chosen-default" tabindex="-1"><span></span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" disabled=""></div><ul class="chosen-results"></ul></div></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.InfoTributacaoRegular.CodigoSituacaoTributariaRegular" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Código de Classificação Tributária Regular<span class="asterisco">*</span></span></label>
+                                    <select class="form-control form-chosen" id="ValorTributos_InfoTributacaoRegular_CodigoClassificacaoTributariaRegular" name="ValorTributos.InfoTributacaoRegular.CodigoClassificacaoTributariaRegular" readonly="readonly" selected="selected" style="display: none;">
+                                        <option value=""></option>
+                                        <option value="000001">000001 - Situações tributadas integralmente pelo IBS e CBS.</option>
+                                        <option value="000002">000002 - Exploração de via</option>
+                                        <option value="000003">000003 - Regime automotivo - projetos incentivados (art. 311)</option>
+                                        <option value="000004">000004 - Regime automotivo - projetos incentivados (art. 312)</option>
+                                        <option value="000005">000005 - Operação com EAC destinado à mistura com gasolina A, mas com saída do biocombustível com destinação diversa</option>
+                                        <option value="000006">000006 - Situações tributadas integralmente pelo IBS e CBS realizadas por autônomo</option>
+                                        <option value="010001">010001 - Operações do FGTS não realizadas pela Caixa Econômica Federal</option>
+                                        <option value="010002">010002 - Operações do serviço financeiro</option>
+                                        <option value="011001">011001 - Planos de assistência funerária.</option>
+                                        <option value="011002">011002 - Planos de assistência à saúde</option>
+                                        <option value="011003">011003 - Intermediação de planos de assistência à saúde</option>
+                                        <option value="011004">011004 - Concursos e prognósticos</option>
+                                        <option value="011005">011005 - Planos de assistência à saúde de animais domésticos</option>
+                                        <option value="200001">200001 - Serviços de transporte de bens até as zonas de processamento de exportação e bens exportados a partir das zonas de processamento de exportação</option>
+                                        <option value="200002">200002 - Fornecimento ou importação para produtor rural não contribuinte ou TAC</option>
+                                        <option value="200003">200003 - Vendas de produtos destinados à alimentação humana (Anexo I)</option>
+                                        <option value="200004">200004 - Fornecimento de dispositivos médicos (Anexo XII)</option>
+                                        <option value="200005">200005 - Fornecimento de dispositivos médicos para órgãos da administração pública e entidades de saúde imunes (Anexo IV)</option>
+                                        <option value="200006">200006 - Situação de emergência de saúde pública reconhecida pelo Poder público</option>
+                                        <option value="200007">200007 - Fornecimento dos dispositivos de acessibilidade próprios para pessoas com deficiência (Anexo XIII)</option>
+                                        <option value="200008">200008 - Fornecimento dos dispositivos de acessibilidade próprios para pessoas com deficiência adquiridos por órgãos da administração pública (Anexo V)</option>
+                                        <option value="200009">200009 - Fornecimento dos medicamentos registrados na Anvisa</option>
+                                        <option value="200010">200010 - Fornecimento dos medicamentos registrados na Anvisa, adquiridos por órgãos da administração pública</option>
+                                        <option value="200011">200011 - Fornecimento das composições para nutrição enteral e parenteral quando adquiridas por órgãos da administração pública (Anexo VI)</option>
+                                        <option value="200012">200012 - Situação de emergência de saúde pública reconhecida pelo Poder público</option>
+                                        <option value="200013">200013 - Fornecimento de tampões higiênicos, absorventes higiênicos internos ou externos</option>
+                                        <option value="200014">200014 - Fornecimento dos produtos hortícolas, frutas e ovos (Anexo XV)</option>
+                                        <option value="200015">200015 - Venda de automóveis de passageiros de fabricação nacional adquiridos por motoristas profissionais ou pessoas com deficiência</option>
+                                        <option value="200016">200016 - Prestação de serviços de pesquisa e desenvolvimento por Instituição Científica, Tecnológica e de Inovação (ICT)</option>
+                                        <option value="200017">200017 - Operações relacionadas ao FGTS</option>
+                                        <option value="200018">200018 - Operações de resseguro e retrocessão</option>
+                                        <option value="200019">200019 - Importador dos serviços financeiros contribuinte</option>
+                                        <option value="200020">200020 - Operação praticada por sociedades cooperativas optantes por regime específico do IBS e CBS</option>
+                                        <option value="200021">200021 - Serviços de transporte público coletivo de passageiros ferroviário e hidroviário</option>
+                                        <option value="200022">200022 - Operação originada fora da ZFM que destine bem material industrializado a contribuinte estabelecido na ZFM</option>
+                                        <option value="200023">200023 - Operação realizada por indústria incentivada que destine bem material intermediário para outra indústria incentivada na ZFM</option>
+                                        <option value="200024">200024 - Operação originada fora das Áreas de Livre Comércio destinadas a contribuinte estabelecido nas Áreas de Livre Comércio</option>
+                                        <option value="200025">200025 - Fornecimento dos serviços de educação relacionados ao Programa Universidade para Todos (Prouni)</option>
+                                        <option value="200026">200026 - Locação de imóveis localizados nas zonas reabilitadas</option>
+                                        <option value="200027">200027 - Operações de locação, cessão onerosa e arrendamento de bens imóveis</option>
+                                        <option value="200028">200028 - Fornecimento dos serviços de educação (Anexo II)</option>
+                                        <option value="200029">200029 - Fornecimento dos serviços de saúde humana (Anexo III)</option>
+                                        <option value="200030">200030 - Venda dos dispositivos médicos (Anexo IV)</option>
+                                        <option value="200031">200031 - Fornecimento dos dispositivos de acessibilidade próprios para pessoas com deficiência (Anexo V)</option>
+                                        <option value="200032">200032 - Fornecimento dos medicamentos registrados na Anvisa ou produzidos por farmácias de manipulação, ressalvados os medicamentos sujeitos à alíquota zero</option>
+                                        <option value="200033">200033 - Fornecimento das composições para nutrição enteral e parenteral (Anexo VI)</option>
+                                        <option value="200034">200034 - Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)</option>
+                                        <option value="200035">200035 - Fornecimento dos produtos de higiene pessoal e limpeza (Anexo VIII)</option>
+                                        <option value="200036">200036 - Fornecimento de produtos agropecuários, aquícolas, pesqueiros, florestais e extrativistas vegetais in natura</option>
+                                        <option value="200037">200037 - Fornecimento de serviços ambientais de conservação ou recuperação da vegetação nativa</option>
+                                        <option value="200038">200038 - Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)</option>
+                                        <option value="200039">200039 - Fornecimento dos bens e serviços relacionados com produções nacionais artísticas, culturais, de eventos, jornalísticas e audiovisuais (Anexo X)</option>
+                                        <option value="200040">200040 - Fornecimento de serviços de comunicação institucional à administração pública</option>
+                                        <option value="200041">200041 - Fornecimento de serviço de educação desportiva (art. 141. I)</option>
+                                        <option value="200042">200042 - Fornecimento de serviço de gestão e exploração do desporto (art. 141. II)</option>
+                                        <option value="200043">200043 - Fornecimento à administração pública dos serviços e dos bens relativos à soberania (Anexo XI)</option>
+                                        <option value="200044">200044 - Operações e prestações de serviços de segurança da informação e segurança cibernética desenvolvidos por sociedade que tenha sócio brasileiro (Anexo XI)</option>
+                                        <option value="200045">200045 - Operações relacionadas a projetos de reabilitação urbana de zonas históricas e de áreas críticas de recuperação e reconversão urbanística</option>
+                                        <option value="200046">200046 - Operações com bens imóveis</option>
+                                        <option value="200047">200047 - Bares e Restaurantes</option>
+                                        <option value="200048">200048 - Hotelaria, Parques de Diversão e Parques Temáticos</option>
+                                        <option value="200049">200049 - Transporte coletivo de passageiros rodoviário, ferroviário e hidroviário</option>
+                                        <option value="200050">200050 - Serviços de transporte aéreo regional coletivo de passageiros ou de carga</option>
+                                        <option value="200051">200051 - Agências de Turismo</option>
+                                        <option value="200052">200052 - Prestação de serviços de profissões intelectuais</option>
+                                        <option value="200053">200053 - Fornecimento de medicamentos registrados na Anvisa, quando  classificados como soros ou vacinas</option>
+                                        <option value="200054">200054 - Fornecimento de bem material pela cooperativa de produção agropecuária a associado não sujeito ao regime regular do IBS e da CBS</option>
+                                        <option value="200055">200055 - Fornecimento dos serviços com redução de alíquota de 60% realizado por autônomo</option>
+                                        <option value="200056">200056 - Fornecimento dos serviços com redução de alíquota de 30% realizado por autônomo</option>
+                                        <option value="221001">221001 - Locação, cessão onerosa ou arrendamento de bem imóvel com alíquota sobre a receita bruta</option>
+                                        <option value="221002">221002 - Incorporação imobiliária submetida ao regime especial de tributação</option>
+                                        <option value="221003">221003 - Incorporação imobiliária submetida ao regime especial de tributação</option>
+                                        <option value="221004">221004 - Alienação de imóvel decorrente de parcelamento do solo</option>
+                                        <option value="222001">222001 - Transporte internacional de passageiros, caso os trechos de ida e volta sejam vendidos em conjunto</option>
+                                        <option value="400001">400001 - Fornecimento de serviços de transporte público coletivo de passageiros rodoviário e metroviário</option>
+                                        <option value="400002">400002 - Fornecimento de serviços de transporte público coletivo de passageiros rodoviário e metroviário com medição por quilômetro rodado</option>
+                                        <option value="400003">400003 - Bagagens</option>
+                                        <option value="400004">400004 - Remessas internacionais</option>
+                                        <option value="410001">410001 - Fornecimento de bonificações quando constem no documento fiscal e que não dependam de evento posterior</option>
+                                        <option value="410002">410002 - Transferências entre estabelecimentos pertencentes ao mesmo contribuinte</option>
+                                        <option value="410003">410003 - Doações e amostras grátis sem contraprestação em benefício do doador</option>
+                                        <option value="410004">410004 - Exportações de bens e serviços</option>
+                                        <option value="410005">410005 - Fornecimentos realizados pela União, pelos Estados, pelo Distrito Federal e pelos Municípios</option>
+                                        <option value="410006">410006 - Fornecimentos realizados por entidades religiosas e templos de qualquer culto</option>
+                                        <option value="410007">410007 - Fornecimentos realizados por partidos políticos, entidades sindicais e instituições de educação e de assistência social</option>
+                                        <option value="410008">410008 - Fornecimentos de livros, jornais, periódicos e do papel destinado a sua impressão</option>
+                                        <option value="410009">410009 - Fornecimentos de fonogramas e videofonogramas musicais produzidos no Brasil</option>
+                                        <option value="410010">410010 - Fornecimentos de serviço de comunicação nas modalidades de radiodifusão sonora e de sons e imagens de recepção livre e gratuita</option>
+                                        <option value="410011">410011 - Fornecimentos de ouro, quando definido em lei como ativo financeiro ou instrumento cambial</option>
+                                        <option value="410012">410012 - Fornecimento de condomínio edilício não optante pelo regime regular</option>
+                                        <option value="410013">410013 - Exportações de combustíveis</option>
+                                        <option value="410014">410014 - Fornecimento de produtor rural não contribuinte</option>
+                                        <option value="410015">410015 - Fornecimento por transportador autônomo não contribuinte</option>
+                                        <option value="410016">410016 - Fornecimento ou aquisição de resíduos sólidos</option>
+                                        <option value="410017">410017 - Aquisição de bem móvel com crédito presumido sob condição de revenda realizada</option>
+                                        <option value="410018">410018 - Operações relacionadas aos fundos garantidores e executores de políticas públicas</option>
+                                        <option value="410019">410019 - Exclusão da gorjeta na base de cálculo no fornecimento de alimentação</option>
+                                        <option value="410020">410020 - Exclusão do valor de intermediação na base de cálculo no fornecimento de alimentação</option>
+                                        <option value="410021">410021 - Contribuição de que trata o art. 149-A da Constituição Federal</option>
+                                        <option value="410022">410022 - Consolidação da propriedade do bem pelo credor</option>
+                                        <option value="410023">410023 - Alienação de bens móveis ou imóveis que tenham sido objeto de garantia em que o prestador da garantia não seja contribuinte</option>
+                                        <option value="410024">410024 - Consolidação da propriedade do bem pelo grupo de consórcio</option>
+                                        <option value="410025">410025 - Alienação de bem que tenha sido objeto de garantia em que o prestador da garantia não seja contribuinte</option>
+                                        <option value="410026">410026 - Doação e amostras grátis com anulação de crédito</option>
+                                        <option value="410027">410027 - Exportação de serviço ou de bem imaterial</option>
+                                        <option value="410028">410028 - Operações com bens imóveis realizadas por pessoas físicas não consideradas contribuintes</option>
+                                        <option value="410029">410029 - Operações acobertadas somente pelo ICMS</option>
+                                        <option value="410030">410030 - Estorno de crédito por perecimento, deteriorização, roubo, furto ou extravio.</option>
+                                        <option value="410031">410031 - Fornecimento em período anterior ao início de vigência de incidências de CBS e IBS</option>
+                                        <option value="410032">410032 - Tributos incidentes na operação que não integram a base de cálculo do IBS e da CBS</option>
+                                        <option value="410033">410033 - Operações de Fundos de Investimento Imobiliário (FII) e Fundos de Investimento nas Cadeias Produtivas do Agronegócio (Fiagro)</option>
+                                        <option value="410034">410034 - Operações de fundos de investimento</option>
+                                        <option value="410035">410035 - Fornecimento realizado por nanoempreendedor</option>
+                                        <option value="410036">410036 - Descontos financeiros em nota fatura</option>
+                                        <option value="410037">410037 - Importação os bens materiais sem incidência de IBS e CBS</option>
+                                        <option value="410999">410999 - Operações não onerosas sem previsão de tributação, não especificadas anteriormente</option>
+                                        <option value="510001">510001 - Operações, sujeitas a diferimento, com energia elétrica, relativas à importação, geração, comercialização, distribuição e transmissão</option>
+                                        <option value="515001">515001 - Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)</option>
+                                        <option value="550001">550001 - Exportações de bens materiais</option>
+                                        <option value="550002">550002 - Regime de Trânsito</option>
+                                        <option value="550003">550003 - Regimes de Depósito (art. 85)</option>
+                                        <option value="550004">550004 - Regimes de Depósito (art. 87)</option>
+                                        <option value="550005">550005 - Regimes de Depósito (art. 87, Parágrafo único)</option>
+                                        <option value="550006">550006 - Regimes de Permanência Temporária com suspensão total</option>
+                                        <option value="550007">550007 - Regimes de Aperfeiçoamento (Recof)</option>
+                                        <option value="550008">550008 - Importação de bens para o Regime de Repetro-Temporário</option>
+                                        <option value="550009">550009 - GNL-Temporário</option>
+                                        <option value="550010">550010 - Repetro-Permanente</option>
+                                        <option value="550011">550011 - Repetro-Industrialização</option>
+                                        <option value="550012">550012 - Repetro-Nacional</option>
+                                        <option value="550013">550013 - Repetro-Entreposto</option>
+                                        <option value="550014">550014 - Zona de Processamento de Exportação</option>
+                                        <option value="550015">550015 - Regime Tributário para Incentivo à Modernização e à Ampliação da Estrutura Portuária</option>
+                                        <option value="550016">550016 - Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura</option>
+                                        <option value="550017">550017 - Regime Tributário para Incentivo à Atividade Naval - Renaval (Art. 107, I)</option>
+                                        <option value="550018">550018 - Desoneração da aquisição de bens de capital</option>
+                                        <option value="550019">550019 - Importação de bem material por indústria incentivada para utilização na ZFM</option>
+                                        <option value="550020">550020 - Áreas de livre comércio</option>
+                                        <option value="550021">550021 - Industrialização destinada a exportações</option>
+                                        <option value="550022">550022 - Regime Especial de Incentivos para a Produção de Hidrogênio de Baixa Emissão de Carbono (Rehidro)</option>
+                                        <option value="550023">550023 - Operações com hidrocarbonetos líquidos derivados de petróleo não combustíveis ou de gás natural, inclusive nafta</option>
+                                        <option value="550024">550024 - Regime Tributário para Incentivo à Atividade Naval - Renaval (Art. 107, II)</option>
+                                        <option value="550025">550025 - Regime Tributário para Incentivo à Atividade Naval - Renaval (Art. 107, III)</option>
+                                        <option value="550026">550026 - Regimes de admissão temporária com suspensão total do pagamento dos tributos (ZFM)</option>
+                                        <option value="550027">550027 - Regimes de Aperfeiçoamento (Drawback)</option>
+                                        <option value="550028">550028 - Regimes de Aperfeiçoamento (Admissão temporária)</option>
+                                        <option value="550029">550029 - Zona de Processamento de Exportação</option>
+                                        <option value="620001">620001 - Tributação monofásica sobre combustíveis</option>
+                                        <option value="620002">620002 - Tributação monofásica com responsabilidade pela retenção sobre combustíveis</option>
+                                        <option value="620003">620003 - Tributação monofásica com responsabilidade de retenção de tributos por terceiros</option>
+                                        <option value="620004">620004 - Tributação monofásica sobre mistura de EAC com gasolina A em percentual superior ao obrigatório</option>
+                                        <option value="620005">620005 - Tributação monofásica sobre mistura de EAC com gasolina A em percentual inferior ao obrigatório</option>
+                                        <option value="620006">620006 - Tributação monofásica sobre combustíveis cobrada anteriormente</option>
+                                        <option value="620007">620007 - Perecimento, deteriorização, roubo, furto ou extravio no regime monofásico</option>
+                                        <option value="800001">800001 - Fusão, cisão ou incorporação</option>
+                                        <option value="800002">800002 - Transferência de crédito do associado, inclusive as cooperativas singulares</option>
+                                        <option value="810001">810001 - Crédito presumido de IBS sobre o valor apurado nos fornecimentos a partir da ZFM</option>
+                                        <option value="811001">811001 - Anulação de Crédito por Saídas Imunes/Isentas</option>
+                                        <option value="811002">811002 - Débitos de notas fiscais não processadas na apuração</option>
+                                        <option value="811003">811003 - Desenquadramento do Simples Nacional</option>
+                                        <option value="820001">820001 - Documento com informações de fornecimento de serviços de planos de assistência à saúde elencados no art. 234 da Lei Complementar nº214, de 2025</option>
+                                        <option value="820002">820002 - Documento com informações de fornecimento de serviços de planos de assistência funerária</option>
+                                        <option value="820003">820003 - Documento com informações de fornecimento de serviços de planos de assistência à saúde de animais domésticos</option>
+                                        <option value="820004">820004 - Documento com informações de prestação de serviços de consursos de prognósticos</option>
+                                        <option value="820005">820005 - Documento com informações de alienação de bens imóveis</option>
+                                        <option value="820006">820006 - Documento com informações de fornecimento de serviços de exploração de via</option>
+                                        <option value="820007">820007 - Documento com informações de fornecimento de serviços financeiros</option>
+                                        <option value="820008">820008 - Documento com informações de fornecimento de serviço continuado, mas com tributação realizada em fatura anterior</option>
+                                        <option value="820009">820009 - Fornecimentos declarados e tributados em outro documento</option>
+                                        <option value="830001">830001 - Documento com exclusão da BC da CBS e do IBS de energia elétrica fornecida pela distribuidora à UC</option>
+                                    </select><div class="chosen-container chosen-container-single chosen-disabled" style="width: 100%;" title="" id="ValorTributos_InfoTributacaoRegular_CodigoClassificacaoTributariaRegular_chosen"><a class="chosen-single chosen-default" tabindex="-1"><span></span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" disabled=""></div><ul class="chosen-results"></ul></div></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.InfoTributacaoRegular.CodigoClassificacaoTributariaRegular" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pnlValorIBSCBS_PermiteDiferimento" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Percentual de Diferimento Municipal</span></label>
+                                    <div class="input-group"><input class="form-control percentual" data-val="true" data-val-number="O campo PercentualDiferimentoMunicipal deve ser um número." id="ValorTributos_InfoDiferimento_PercentualDiferimentoMunicipal" maxlength="6" name="ValorTributos.InfoDiferimento.PercentualDiferimentoMunicipal" readonly="readonly" type="text" value=""><span class="input-group-addon sem-borda-esquerda blocked">%</span></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.InfoDiferimento.PercentualDiferimentoMunicipal" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Percentual de Diferimento Estadual</span></label>
+                                    <div class="input-group"><input class="form-control percentual" data-val="true" data-val-number="O campo PercentualDiferimentoEstadual deve ser um número." id="ValorTributos_InfoDiferimento_PercentualDiferimentoEstadual" maxlength="6" name="ValorTributos.InfoDiferimento.PercentualDiferimentoEstadual" readonly="readonly" type="text" value=""><span class="input-group-addon sem-borda-esquerda blocked">%</span></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.InfoDiferimento.PercentualDiferimentoEstadual" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Percentual de Diferimento CBS</span></label>
+                                    <div class="input-group"><input class="form-control percentual" data-val="true" data-val-number="O campo PercentualDiferimentoCBS deve ser um número." id="ValorTributos_InfoDiferimento_PercentualDiferimentoCBS" maxlength="6" name="ValorTributos.InfoDiferimento.PercentualDiferimentoCBS" readonly="readonly" type="text" value=""><span class="input-group-addon sem-borda-esquerda blocked">%</span></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.InfoDiferimento.PercentualDiferimentoCBS" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pnlValorIBSCBS_PossibilidadeCreditoPresumido" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Código de Crédito Presumido<span class="asterisco">*</span></span></label>
+                                    <select class="form-control form-chosen" id="ValorTributos_CodigoCreditoPresumido" name="ValorTributos.CodigoCreditoPresumido" readonly="readonly" selected="selected" style="display: none;">
+                                        <option value="">Selecione...</option>
+                                        <option value="1">01 - Aquisição de bens e serviços de produtor rural e produtor rural integrado não contribuinte, observado o art. 168 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="2">02 - Aquisição de serviço de transportador autônomo de carga pessoa física não contribuinte, observado o art. 169 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="3">03 - Aquisição de resíduos e demais materiais destinados à reciclagem, reutilização ou logística reversa adquiridos de pessoa física, cooperativa ou outra forma de organização popular, observado o art. 170 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="4">04 - Aquisição de bens móveis usados de pessoa física não contribuinte para revenda, observado o art. 171 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="5">05 - Regime automotivo, observado o art. 311 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="6">06 - Regime automotivo, observado o art. 312 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="7">07 - Aquisição por contribuinte na Zona Franca de Manaus, observado o art. 444 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="8">08 - Aquisição por contribuinte na Zona Franca de Manaus, observado o art. 447 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="9">09 - Aquisição por contribuinte na Zona Franca de Manaus, observado o art. 449 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="10">10 - Aquisição por contribuinte na Zona Franca de Manaus, observado o art. 450 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="11">11 - Aquisição por contribuinte na Área de Livre Comércio, observado o art. 462 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="12">12 - Aquisição por contribuinte na Área de Livre Comércio, observado o art. 465 da Lei Complementar nº 214, de 2025</option>
+                                        <option value="13">13 - Aquisição pela indústria na Área de Livre Comércio, observado o art. 467 da Lei Complementar nº 214, de 2025</option>
+                                    </select><div class="chosen-container chosen-container-single chosen-disabled" style="width: 100%;" title="" id="ValorTributos_CodigoCreditoPresumido_chosen"><a class="chosen-single" tabindex="-1"><span>Selecione...</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" disabled=""></div><ul class="chosen-results"></ul></div></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.CodigoCreditoPresumido" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pnlReembolsoRepasseRessarcimento">
+                        <div class="bd-callout bd-callout-info">
+                            Documentos referenciados nos casos de reembolso, repasse e ressarcimento que serão considerados na base de cálculo do IBS/CBS.<br>
+                            Podem ser informados os seguintes documentos: NFS-e, NF-e, CT-e, Outros Documentos Fiscais e Outros Documentos.
+                        </div>
+                        <button id="btnIncluirReembolsoRepasseRessarcimento" type="button" class="btn btn-lg btn-info" disabled="">
+                            <img src="/EmissorNacional/img/btn-novo.svg"><span>Incluir Documento</span>
+                        </button>
+                        <div class="lista" style="padding-top:10px;">
+
+                        </div>
+                        <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.InfoReembolso.Documentos" data-valmsg-replace="true"></span>
+                    </div>
+
+                </div>
+            </div>
+            <div id="pnlValorTributos" class="pnlCollapse">
+                <h2>Valor aproximado dos tributos</h2>
+                <div class="retratil">
+                    <div class="radiobutton "><label><input id="ValorTributos_TipoValorTributos" name="ValorTributos.TipoValorTributos" type="radio" value="1">Preencher os valores monetários em cada NFS-e emitida<span class="cr"><i class="cr-icon"></i></span></label></div>
+                    <div id="pnlValoresMonetarios" style="display:none;">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Federal<span class="asterisco">*</span></span><a class="" data-content="Valor total de impostos federais da NFS-e em relação ao valor total do serviço" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                    <div class="input-group"><span class="input-group-addon sem-borda-direita ">R$</span><input class="form-control monetario sem-borda-esquerda aceita-zero" data-val="true" data-val-number="O campo Federal deve ser um número." id="ValorTributos_ValorTotalFederal" inputmode="numeric" maxlength="22" name="ValorTributos.ValorTotalFederal" type="text" value=""></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.ValorTotalFederal" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Estadual<span class="asterisco">*</span></span><a class="" data-content="Valor total de impostos estaduais da NFS-e em relação ao valor total do serviço" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                    <div class="input-group"><span class="input-group-addon sem-borda-direita ">R$</span><input class="form-control monetario sem-borda-esquerda aceita-zero" data-val="true" data-val-number="O campo Estadual deve ser um número." id="ValorTributos_ValorTotalEstadual" inputmode="numeric" maxlength="22" name="ValorTributos.ValorTotalEstadual" type="text" value=""></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.ValorTotalEstadual" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Municipal<span class="asterisco">*</span></span><a class="" data-content="Valor total do imposto municipal da NFS-e em relação ao valor total do serviço" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                    <div class="input-group"><span class="input-group-addon sem-borda-direita ">R$</span><input class="form-control monetario sem-borda-esquerda aceita-zero" data-val="true" data-val-number="O campo Municipal deve ser um número." id="ValorTributos_ValorTotalMunicipal" inputmode="numeric" maxlength="22" name="ValorTributos.ValorTotalMunicipal" type="text" value=""></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.ValorTotalMunicipal" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="radiobutton "><label><input checked="checked" id="ValorTributos_TipoValorTributos" name="ValorTributos.TipoValorTributos" type="radio" value="2">Configurar os valores percentuais correspondentes<span class="cr"><i class="cr-icon"></i></span></label></div>
+                    <div id="pnlValoresPercentuais" style="">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Federal<span class="asterisco">*</span></span><a class="" data-content="Percentual total de impostos federais da NFS-e em relação ao valor total do serviço" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                    <div class="input-group"><input class="form-control percentual sem-borda-direita aceita-zero" data-val="true" data-val-number="O campo Federal deve ser um número." id="ValorTributos_PercentualTotalFederal" maxlength="6" name="ValorTributos.PercentualTotalFederal" type="text" value="0,00"><span class="input-group-addon sem-borda-esquerda ">%</span></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.PercentualTotalFederal" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Estadual<span class="asterisco">*</span></span><a class="" data-content="Percentual total de impostos estaduais da NFS-e em relação ao valor total do serviço" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                    <div class="input-group"><input class="form-control percentual sem-borda-direita aceita-zero" data-val="true" data-val-number="O campo Estadual deve ser um número." id="ValorTributos_PercentualTotalEstadual" maxlength="6" name="ValorTributos.PercentualTotalEstadual" type="text" value="0,00"><span class="input-group-addon sem-borda-esquerda ">%</span></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.PercentualTotalEstadual" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group form-group-lg">
+                                    <label class="control-label"><span>Municipal<span class="asterisco">*</span></span><a class="" data-content="Percentual total do imposto municipal da NFS-e em relação ao valor total do serviço" data-placement="top" data-toggle="popover" data-trigger="focus" role="button" tabindex="0" data-original-title="" title=""><i class="fa fa-question-circle helpBox"></i></a></label>
+                                    <div class="input-group"><input class="form-control percentual sem-borda-direita aceita-zero" data-val="true" data-val-number="O campo Municipal deve ser um número." id="ValorTributos_PercentualTotalMunicipal" maxlength="6" name="ValorTributos.PercentualTotalMunicipal" type="text" value="0,00"><span class="input-group-addon sem-borda-esquerda ">%</span></div>
+                                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.PercentualTotalMunicipal" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="field-validation-valid text-danger" data-valmsg-for="ValorTributos.TipoValorTributos" data-valmsg-replace="true"></span>
+                </div>
+            </div>
+            <div class="comandos">
+                <a id="btnVoltar" href="/EmissorNacional/DPS/Servico?idr=MU1lVDFyR0l3VEZUSzRQa1JhR2ltQT090" class="btn btn-lg btn-info float-left">
+                    <img src="/EmissorNacional/img/btn-voltar.svg"><span>Voltar</span>
+                </a>
+                <button type="submit" class="btn btn-lg btn-primary direita has-spin">
+                    <span>Avançar</span><img src="/EmissorNacional/img/btn-avancar.svg">
+                </button>
+            </div>
+        </form>
+        <div id="modalDeducao" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                </div>
+            </div>
+        </div>
+
+        <div id="modalReembolsoRepasseRessarcimento" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                </div>
+            </div>
+        </div>
+
+        <div id="modalPessoaParaRetencao" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="parceiros">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-offset-1 col-md-2">
+                        <a href="http://idg.receita.fazenda.gov.br/" target="_blank">
+                            <img src="/EmissorNacional/img/logo-rfb.png" class="logo" alt="Receita Federal do Brasil">
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="http://www.sebrae.com.br/" target="_blank">
+                            <img src="/EmissorNacional/img/logo-sebrae.png" class="logo" alt="Sebrae">
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="http://www.cnm.org.br/" target="_blank">
+                            <img src="/EmissorNacional/img/logo-cnm.png" class="logo" alt="Confederação Nacional dos Municípios">
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="http://www.abrasf.org.br/" target="_blank">
+                            <img src="/EmissorNacional/img/logo-abrasf.png" class="logo" alt="Associação Brasileira das Secretarias de Finanças das Capitais">
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="http://portal.siscomex.gov.br/legislacao/orgaos/secretaria-de-comercio-exterior-secex" target="_blank">
+                            <img src="/EmissorNacional/img/logo-secex.png" class="logo" alt="Secretaria de Comércio Exterior">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="info">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 logo">
+                        <img src="/EmissorNacional/img/logo-nfse-branca-sm.svg" class="logo-branca" alt="NFS-e">
+                    </div>
+                    <div class="col-md-8 versao">
+                        Portal de Gestão NFS-e - Contribuinte | Versão 1.6.0.0
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modalLoading" class="modalBgLoading" style="display:none;">
+        <div class="loading">
+            <div class="spinner">
+                <div class="bounce1"></div>
+                <div class="bounce2"></div>
+                <div class="bounce3"></div>
+            </div>
+            <div class="texto">Por favor, aguarde...</div>
+        </div>
+    </div>
+
+    <div id="modalPessoa" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+            </div>
+        </div>
+    </div>
+
+    <div id="modalCaptcha" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-captcha" role="document">
+            <div class="modal-content">
+            </div>
+        </div>
+    </div>
+
+    <div id="modalProcuracoes" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+            </div>
+        </div>
+    </div>
+
+    <!-- hCaptcha: carregar uma única vez -->
+    <script src="https://js.hcaptcha.com/1/api.js?hl=pt" async="" defer=""></script>
+
+
+</body>
+</html>

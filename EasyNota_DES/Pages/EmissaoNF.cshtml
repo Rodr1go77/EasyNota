@@ -2,12 +2,11 @@
 @model EasyNota_DES.Pages.EmissaoNFModel
 @{
 
-	ViewData["Title"] = "Emissão de Nota Fiscal";
+	ViewData["Title"] = "Emissão e Organização de NFS-e";
 
 }
 
 <link rel="stylesheet" href="~/css/easynota-theme.css" asp-append-version="true" />
-
 <style>
 	.en-page-header {
 		display: flex;
@@ -82,7 +81,7 @@
 
 
 <div class="en-page-header">
-	<img src="~/assets/logoEasyNota.svg" alt="Logo EasyNota" width="200" height="200" />
+	<img src="~/assets/logoEasyNota.svg" alt="Logo EasyNota" width="150" height="150" />
 	<div>
 		<h3 class="mb-0">Emissão e Organização de NFS-e</h3>
 		<p class="en-subtitle">Captura da nota emitida, geração do PDF e arquivamento automático</p>
@@ -130,22 +129,75 @@
 <section class="en-card" aria-label="Formulário de conclusão de emissão">
 	<h3 class="h5 mb-3">Concluir Emissão e Organizar PDF</h3>
 
+	@*Form para envio dos pagamentos selecionado dentre os prontos para emissao*@
 	<form method="post" asp-page-handler="ConcluirEmissao">
+		@* [INCLUSAO] Lista de pagamentos elegíveis com checkboxes para seleção múltipla *@
+		@if (Model.PagamentosDisponiveis is { Count: > 0 })
+		{
+			<div class="mb-3">
+				<label class="form-label"><strong>Pagamentos Prontos para Emissão (selecione um ou mais)</strong></label>
+				<div class="list-group">
+					@foreach (var pgto in Model.PagamentosDisponiveis)
+					{
+						// Reúne os nomes distintos dos pacientes associados às consultas deste pagamento.
+						var nomesPacientes = pgto.Consultas
+							.Select(c => c.Paciente?.Nome)
+							.Where(nome => !string.IsNullOrWhiteSpace(nome))
+							.Distinct()
+							.ToList();
+
+						var resumoPacientes = nomesPacientes.Count > 0
+							? string.Join(", ", nomesPacientes)
+							: "Consulta paga";
+
+						var datasConsultas = pgto.Consultas
+							.Where(c => c.DataConsulta.HasValue)
+							.Select(c => c.DataConsulta!.Value.ToString("dd/MM/yyyy"))
+							.ToList();
+
+						var resumoDatas = datasConsultas.Count > 0
+							? $"Consultas: {string.Join(", ", datasConsultas)}"
+							: "Sem data de consulta";
+
+						var checkboxId = $"pgto_{pgto.Id}";
+
+						<div class="list-group-item d-flex justify-content-between align-items-center gap-2">
+							<div class="form-check mb-0">
+								@* Checkbox envia o Id do pagamento na lista 'pagamentosIdsSelecionados' *@
+								<input type="checkbox"
+									   id="@checkboxId"
+									   name="pagamentosIdsSelecionados"
+									   value="@pgto.Id"
+									   class="form-check-input me-2" />
+								<label class="form-check-label" for="@checkboxId">
+									<strong>@resumoPacientes</strong>
+									<span class="text-muted ms-2">
+										— ID: <code>@pgto.Id</code>
+										(@(pgto.DataRecebimento?.ToString("dd/MM/yyyy") ?? "Sem data"))
+									</span>
+								</label>
+							</div>
+							<span class="fw-semibold">@pgto.ValorTotal.ToString("C")</span>
+						</div>
+					}
+				</div>
+			</div>
+		}
+		else
+		{
+			<p class="en-subtitle mb-3">Nenhum pagamento pronto para emissão no momento.</p>
+		}
+
 		<div class="row g-3">
 			<div class="col-md-4">
-				<label for="pagamentoId" class="form-label">ID do Pagamento</label>
-				<input type="text" id="pagamentoId" name="pagamentoId" class="form-control" required />
-			</div>
-
-			<div class="col-md-4">
-				<label for="dataEmissao" class="form-label">Data de Emissão (opcional)</label>
+				<label for="dataEmissao" class="form-label">Data de Emissão </label>
 				<input type="date" id="dataEmissao" name="dataEmissao" class="form-control" />
 			</div>
 		</div>
 
 		<div class="mt-3">
 			<button type="submit" class="btn en-btn-primary">
-				Concluir Emissão e Organizar PDF
+				Concluir Emissão e Organizar PDFs
 			</button>
 		</div>
 	</form>
